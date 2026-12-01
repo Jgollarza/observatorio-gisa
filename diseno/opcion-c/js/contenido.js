@@ -199,7 +199,7 @@
     }));
     const run = S.dl.generated ? new Date(S.dl.generated).toLocaleString(GI.loc, { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" }) : "";
     const lic = $("#dlLicense");
-    if (lic) lic.textContent = S.dl.licencia || L("Datos abiertos con fines académicos, licencia CC BY 4.0.", "Open data for academic use, CC BY 4.0 licence.");
+    if (lic) lic.textContent = (GI.ui === "en" ? S.dl.licencia_en : S.dl.licencia) || L("Datos abiertos con fines académicos, licencia CC BY 4.0.", "Open data for academic use, CC BY 4.0 licence.");
     const cite = $("#dlCite");
     if (cite) cite.textContent = L(`GISA-Uniguajira, Observatorio Atmosférico de La Guajira, modelo de 1 km, corrida del ${run}.`, `GISA-Uniguajira, La Guajira Atmospheric Observatory, 1 km model, run of ${run}.`);
   }

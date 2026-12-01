@@ -146,8 +146,14 @@ function initMap() {
     if (next === baseNow) return;
     map.removeLayer(bases[baseNow]); bases[next].addTo(map); baseNow = next;
     el.classList.toggle("base-dark", next === "Oscuro");
+    // Marcar en el selector la opción que quedó activa
+    // (se compara la capa, no el texto, porque el texto cambia con el idioma)
+    layersCtl.getContainer().querySelectorAll("input[type=radio]").forEach((inp) => {
+      const o = layersCtl._getLayer?.(inp.layerId);
+      if (o) inp.checked = map.hasLayer(o.layer);
+    });
   });
-  L.control.layers(bases, null, { position: "bottomleft" }).addTo(map);
+  const layersCtl = L.control.layers(bases, null, { position: "bottomleft" }).addTo(map);
 
   // Zonas de referencia (mina y municipios del área de influencia)
   MAP_EXTRAS.forEach((s) => {

@@ -194,11 +194,11 @@
 
   // Rótulos geográficos del mapa (no dependen de teselas externas)
   const GEO_LABELS = [
-    { t: "Mar Caribe", lon: -72.95, lat: 12.3, c: "sea" },
-    { t: ["Golfo de", "Venezuela"], lon: -71.3, lat: 11.45, c: "sea" },
+    { t: "Mar Caribe", en: "Caribbean Sea", lon: -72.95, lat: 12.3, c: "sea" },
+    { t: ["Golfo de", "Venezuela"], en: ["Gulf of", "Venezuela"], lon: -71.3, lat: 11.45, c: "sea" },
     { t: "Venezuela", lon: -71.95, lat: 10.85, c: "country" },
     { t: ["Sierra Nevada", "de Santa Marta"], lon: -73.42, lat: 10.6, c: "relief" },
-    { t: ["Serranía", "del Perijá"], lon: -72.55, lat: 10.5, c: "relief" },
+    { t: ["Serranía", "del Perijá"], en: ["Perijá", "Mountains"], lon: -72.55, lat: 10.5, c: "relief" },
     { t: "Macuira", lon: -71.36, lat: 12.17, c: "relief" },
     { t: "Cabo de la Vela", lon: -72.17, lat: 12.21, c: "place" },
     { t: "Punta Gallinas", lon: -71.67, lat: 12.46, c: "place" },
@@ -234,7 +234,7 @@
     return { top: 176, bottom: 240, left: 16, right: 16 };
   }
 
-  // La vista previa de claude.ai puede bloquear los workers "blob:" que usa MapLibre: se detecta al instante
+  // Algunos navegadores o entornos bloquean los workers "blob:" que usa MapLibre: se detecta al instante
   function blobWorkerOK() {
     try {
       const u = URL.createObjectURL(new Blob(["self.close()"], { type: "text/javascript" }));
@@ -567,10 +567,15 @@
       });
       this.geo = GEO_LABELS.map((g) => {
         const el = document.createElement("span");
-        el.className = `glab glab--${g.c}`; el.innerHTML = [].concat(g.t).map(esc).join("<br>"); el.setAttribute("aria-hidden", "true");
+        el.className = `glab glab--${g.c}`; el.setAttribute("aria-hidden", "true");
         box.appendChild(el);
         return { g, el };
       });
+      this.texts();
+    },
+    // Rótulos fijos: en inglés solo cambian los que tienen nombre propio en ese idioma
+    texts() {
+      this.geo.forEach(({ g, el }) => { el.innerHTML = [].concat(EN() && g.en ? g.en : g.t).map(esc).join("<br>"); });
     },
     values() {
       if (!this.mun.length) return;
@@ -1339,7 +1344,7 @@
   GI.on(() => {
     if (!M.meta) { renderAcademia(); return; }
     runInfo(); railHTML(); renderVarText(); renderLegend(); renderTicks(); updateTimeLabel(); renderPanel();
-    Labels.values?.(); refreshProbe();
+    Labels.texts?.(); Labels.values?.(); refreshProbe();
     renderMunicipio(); renderAlerts(); M.showTab?.(); renderAcademia();
   });
   // Cambiar colores de mapa y gráficas con el tema
