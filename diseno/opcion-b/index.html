@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Los datos compartidos (data/, assets/, i18n/, js/data.js) se leen desde la raíz del sitio -->
+  <base href="../../">
+  <title>Observatorio Atmosférico de La Guajira</title>
+  <meta name="description" content="Parte del tiempo, mapas de 1 km, alertas comunitarias y calidad del aire de La Guajira. Grupo de Investigación GISA, Programa de Ingeniería Ambiental, Universidad de La Guajira.">
+  <meta name="theme-color" content="#f5f0e6">
+  <link rel="icon" href="assets/icons/thermometer.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/leaflet.css">
+  <link rel="stylesheet" href="diseno/opcion-b/css/estilo.css">
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ===== CABECERA (mancheta) ===== -->
+<header class="masthead">
+  <div class="wrap mast-top">
+    <p class="mast-inst">Universidad de La Guajira <span aria-hidden="true">·</span> Facultad de Ingeniería <span aria-hidden="true">·</span> Grupo de Investigación GISA</p>
+    <div class="mast-right">
+      <p class="mast-date" id="edDate">La Guajira, Colombia</p>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button>
+        <button type="button" data-lang="guc" aria-pressed="false" title="Wayuunaiki">WAY</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap mast-title">
+    <h1 class="mast-name"><a href="#inicio">Observatorio Atmosférico <em>de La Guajira</em></a></h1>
+    <p class="mast-tag">Pronóstico de alta resolución, índices de bienestar y calidad del aire. Investigación y desarrollo del Programa de Ingeniería Ambiental.</p>
+  </div>
+</header>
+
+<nav class="sections" aria-label="Secciones">
+  <div class="wrap sections__inner">
+    <div class="sections__links">
+      <a href="#condiciones" data-i18n="nav.condiciones">Condiciones</a>
+      <a href="#mapas" data-i18n="nav.mapas">Mapas 1 km</a>
+      <a href="#municipios" data-i18n="nav.municipios">Municipios</a>
+      <a href="#alertas" data-i18n="nav.alertas">Alertas</a>
+      <a href="#aire" data-i18n="nav.aire">Calidad del aire</a>
+      <a href="#investigacion" data-i18n="nav.investigacion">Investigación</a>
+      <a href="#academia" data-i18n="nav.academia">Ciencia y Academia</a>
+      <a href="#equipo" data-i18n="nav.director">Director</a>
+    </div>
+    <p class="sections__stamp" id="runStamp" aria-live="polite">Cargando corrida…</p>
+  </div>
+</nav>
+
+<main id="contenido">
+
+  <!-- ===== PORTADA: PARTE DEL TIEMPO ===== -->
+  <section class="front" id="inicio" aria-labelledby="leadTitle">
+    <div class="wrap front-grid">
+      <div class="front-lead">
+        <p class="kicker"><span class="kicker__tag">Parte del tiempo</span> <span id="leadKicker">La Guajira</span></p>
+        <h2 class="lead-title" id="leadTitle">Cargando el parte del tiempo…</h2>
+        <p class="lead-dek" id="leadDek"></p>
+        <p class="auto-note">Titular y resumen escritos de forma automática con las cifras del modelo GISA y sus alertas. <a href="#alertas">Ver todas las alertas</a></p>
+        <dl class="essentials" id="essentials" aria-label="Lo esencial de hoy"></dl>
+      </div>
+      <figure class="front-map fig">
+        <div class="front-map__box">
+          <canvas id="frontMap" role="img" aria-label="Mapa de La Guajira con la temperatura prevista sobre el relieve"></canvas>
+          <div class="front-map__labels" id="frontLabels"></div>
+          <div class="front-map__legend" id="frontLegend" aria-hidden="true"></div>
+        </div>
+        <figcaption><b>Figura 1.</b> <span id="frontMapCap">Temperatura prevista sobre el relieve del departamento (malla de 1 km).</span></figcaption>
+        <p class="src">Fuente: modelo GISA de 1 km (media de ECMWF, ICON, ARPEGE y GEM, vía Open-Meteo). Relieve: AWS Terrain Tiles.</p>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <div class="block-head">
+        <h3>Las 15 cabeceras municipales, de norte a sur</h3>
+        <p id="nowCap">Pronóstico del modelo para la hora actual y las próximas 24 horas.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="now-table">
+          <thead>
+            <tr>
+              <th scope="col">Municipio</th>
+              <th scope="col" class="num">Ahora</th>
+              <th scope="col" class="num">Sensación</th>
+              <th scope="col" class="num col-opt">Humedad</th>
+              <th scope="col" class="col-opt">Viento</th>
+              <th scope="col" class="num">Máx. / mín. 24 h</th>
+              <th scope="col" class="num col-opt">UV máx.</th>
+              <th scope="col" class="spark-col">Próximas 48 horas</th>
+            </tr>
+          </thead>
+          <tbody id="nowRows"><tr><td colspan="8" class="muted">Cargando…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="src">Toque una fila para ver el pronóstico horario del municipio. Valores en °C, % y km/h. Fuente: modelo GISA de 1 km.</p>
+    </div>
+  </section>
+
+  <!-- ===== 01 CONDICIONES Y ESTACIONES ===== -->
+  <section id="condiciones" class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">01</span>Tiempo real · red de consulta</p>
+        <h2>Condiciones actuales en las estaciones</h2>
+        <p class="sec-dek">Nueve puntos de consulta, entre sedes de la Universidad, puntos meteorológicos y zonas mineras de interés para la calidad del aire. Seleccione uno para ver su tendencia semanal y su material particulado.</p>
+      </header>
+
+      <div class="stations-layout">
+        <div class="stations" id="stationList" aria-live="polite">
+          <p class="muted">Cargando estaciones…</p>
+        </div>
+        <figure class="fig station-map">
+          <div id="map" class="map" role="region" aria-label="Mapa de estaciones"></div>
+          <figcaption><b>Figura 2.</b> Condiciones actuales por estación. Cambie la variable en la esquina del mapa; las líneas en movimiento muestran el viento interpolado entre estaciones.</figcaption>
+          <div class="map-aside">
+            <div>
+              <h3 class="h-label" id="mapRankingTitle">Temperatura ahora</h3>
+              <ol class="ranking" id="mapRanking"><li class="muted">Cargando…</li></ol>
+            </div>
+            <div>
+              <h3 class="h-label">Tipo de punto</h3>
+              <ul class="key">
+                <li><span class="pin pin--uni"></span>Sede de la Universidad de La Guajira</li>
+                <li><span class="pin pin--met"></span>Punto meteorológico</li>
+                <li><span class="pin pin--air"></span>Zona minera · calidad del aire</li>
+              </ul>
+              <p class="note">Las coordenadas son de referencia. El listado oficial de estaciones propias (equipos, variables y frecuencia) está pendiente de definir con el director.</p>
+            </div>
+          </div>
+          <p class="src">Fuente: pronóstico Open-Meteo (modelos meteorológicos) y Copernicus CAMS (material particulado). Mapa base: Esri, © OpenStreetMap.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 MAPAS DE 1 KM ===== -->
+  <section id="mapas" class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">02</span><span data-i18n="mapas.eyebrow">Modelo GISA · resolución de 1 km</span></p>
+        <h2 data-i18n="mapas.title">Mapas de La Guajira</h2>
+        <p class="sec-dek" data-i18n="mapas.sub">Pronóstico horario para las próximas 48 horas en una malla de 1 km, unas diez veces más fina que los modelos globales. Elige una variable o un índice, mueve la línea de tiempo o dale reproducir.</p>
+        <p class="run-info" id="runInfo">Cargando la última corrida del modelo…</p>
+      </header>
+
+      <div class="mx">
+        <figure class="fig mx__fig">
+          <div class="mx__map-wrap">
+            <div id="modelMap" class="mx__map" role="region" aria-label="Mapa de alta resolución de La Guajira"></div>
+            <div class="mx__hover" id="mxHover" hidden></div>
+          </div>
+          <div class="mx__time">
+            <button type="button" class="mx__play" id="mxPlay" aria-label="Reproducir">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
+            </button>
+            <div class="mx__slider">
+              <output id="mxTimeLabel" for="mxTime">—</output>
+              <input type="range" id="mxTime" min="0" max="47" value="0" step="1" aria-label="Hora del pronóstico">
+              <div class="mx__ticks" id="mxTicks" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption><b>Figura 3.</b> <span id="mxCaption">Temperatura a 2 m.</span></figcaption>
+          <p class="src">Fuente: modelo GISA de 1 km (media de ECMWF, ICON, ARPEGE y GEM, con reducción de escala estadística y corrección por altura; índice UV del GFS de NOAA). Mapa base: Esri, © OpenStreetMap.</p>
+        </figure>
+
+        <aside class="mx__side" aria-label="Controles del mapa">
+          <div class="mx__vars" id="mxVars" role="radiogroup" aria-label="Variable o índice"></div>
+          <div class="mx__legend" id="mxLegend"></div>
+          <div class="ai-note" id="mxExplain">
+            <p class="ai-note__tag">Explicación automática</p>
+            <p>Cargando…</p>
+          </div>
+          <details class="howto" id="mxHow">
+            <summary>¿Cómo se calcula?</summary>
+            <div id="mxHowBody"></div>
+          </details>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 PRONÓSTICO POR MUNICIPIO ===== -->
+  <section id="municipios" class="sec">
+    <div class="wrap">
+      <header class="sec-head sec-head--row">
+        <div>
+          <p class="kicker"><span class="sec-num">03</span><span data-i18n="mun.eyebrow">Pronóstico horario · 15 municipios</span></p>
+          <h2 data-i18n="mun.title">Pronóstico por municipio</h2>
+        </div>
+        <label class="select" for="munSelect">
+          <span>Municipio</span>
+          <select id="munSelect"></select>
+        </label>
+      </header>
+
+      <div class="mun-head">
+        <div class="mun-days" id="munDays"></div>
+        <div class="ai-note ai-note--wide" id="munSummary">
+          <p class="ai-note__tag">Resumen automático</p>
+          <p>Cargando…</p>
+        </div>
+      </div>
+
+      <div class="mun-grid">
+        <figure class="fig chart-fig">
+          <figcaption><b>Figura 4a.</b> Temperatura y sensación térmica <span>°C, cada hora. La línea punteada es el índice de calor.</span></figcaption>
+          <div class="chart-box"><canvas id="munTemp"></canvas></div>
+          <p class="chart-note" id="noteTemp"></p>
+        </figure>
+        <figure class="fig chart-fig">
+          <figcaption><b>Figura 4b.</b> Humedad relativa <span>% a 2 metros, cada hora.</span></figcaption>
+          <div class="chart-box"><canvas id="munRh"></canvas></div>
+          <p class="chart-note" id="noteRh"></p>
+        </figure>
+        <figure class="fig chart-fig">
+          <figcaption><b>Figura 4c.</b> Precipitación <span>mm por hora y acumulado desde ahora.</span></figcaption>
+          <div class="chart-box"><canvas id="munRain"></canvas></div>
+          <p class="chart-note" id="noteRain"></p>
+        </figure>
+        <figure class="fig chart-fig">
+          <figcaption><b>Figura 4d.</b> Viento a 10 metros <span>Velocidad y ráfagas (m/s). Las flechas indican hacia dónde sopla.</span></figcaption>
+          <div class="chart-box"><canvas id="munWind"></canvas></div>
+          <p class="chart-note" id="noteWind"></p>
+        </figure>
+      </div>
+      <p class="src" id="munSource"></p>
+    </div>
+  </section>
+
+  <!-- ===== 04 EVENTOS Y ALERTAS COMUNITARIAS ===== -->
+  <section id="alertas" class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">04</span><span data-i18n="al.eyebrow">Eventos y alertas comunitarias</span></p>
+        <h2 data-i18n="al.title">Alertas e índices de bienestar</h2>
+        <p class="sec-dek" data-i18n="al.sub">Índices que traducen el pronóstico en riesgos concretos para la salud y el territorio: calor, radiación solar, disconfort térmico e incendios forestales.</p>
+      </header>
+
+      <div class="alert-board" id="alertList"><p class="muted">Cargando alertas…</p></div>
+      <p class="alerts-note">Alertas orientativas calculadas por el modelo académico del grupo GISA a partir del pronóstico. Las alertas oficiales en Colombia las emite el IDEAM: consulte <a href="https://www.ideam.gov.co/pronosticos-y-alertas" target="_blank" rel="noopener">Pronósticos y Alertas del IDEAM</a> y, ante una emergencia, la línea 123.</p>
+
+      <div class="ix">
+        <div class="ix-tabs" role="tablist" aria-label="Índices">
+          <button type="button" role="tab" class="is-active" data-tab="heat" aria-selected="true" aria-controls="ixPanel">Índice de calor</button>
+          <button type="button" role="tab" data-tab="uv" aria-selected="false" aria-controls="ixPanel">UV y exposición al sol</button>
+          <button type="button" role="tab" data-tab="comfort" aria-selected="false" aria-controls="ixPanel">Humidex y Thom</button>
+          <button type="button" role="tab" data-tab="fwi" aria-selected="false" aria-controls="ixPanel">Incendios (FWI)</button>
+        </div>
+        <div class="ix-panel" id="ixPanel" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 TENDENCIA SEMANAL POR ESTACIÓN ===== -->
+  <section id="pronostico" class="sec">
+    <div class="wrap">
+      <header class="sec-head sec-head--row">
+        <div>
+          <p class="kicker"><span class="sec-num">05</span>Tendencia semanal por estación</p>
+          <h2>Últimos 7 días y próximos 7 días</h2>
+        </div>
+        <label class="select" for="stationSelect">
+          <span>Estación</span>
+          <select id="stationSelect"></select>
+        </label>
+      </header>
+
+      <div class="daily" id="dailyStrip"></div>
+
+      <div class="grid-2">
+        <figure class="fig chart-fig">
+          <figcaption><b>Figura 5.</b> Temperatura y precipitación <span>Máxima y mínima diaria (°C) y lluvia acumulada (mm).</span></figcaption>
+          <div class="chart-box"><canvas id="tempChart"></canvas></div>
+        </figure>
+        <figure class="fig chart-fig">
+          <figcaption><b>Figura 6.</b> Rosa de vientos <span>Frecuencia horaria de la dirección del viento en los últimos 7 días, por rangos de velocidad (m/s).</span></figcaption>
+          <div class="windrose" id="windRose"></div>
+        </figure>
+      </div>
+      <p class="src">Fuente: Open-Meteo (pronóstico y datos de los últimos 7 días).</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 CALIDAD DEL AIRE ===== -->
+  <section id="aire" class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">06</span>Material particulado</p>
+        <h2>Calidad del aire</h2>
+        <p class="sec-dek">Estimaciones horarias de PM10, PM2.5 y polvo mineral (modelo CAMS, Copernicus) comparadas con la norma colombiana y la guía de la OMS.</p>
+      </header>
+
+      <div class="aq-grid">
+        <div class="aq-now" id="aqNow"></div>
+        <figure class="fig chart-fig">
+          <figcaption><b>Figura 7.</b> Serie horaria de material particulado <span>µg/m³ · <span id="aqStationName"></span></span></figcaption>
+          <div class="chart-box chart-box--tall"><canvas id="aqChart"></canvas></div>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table class="norms">
+          <caption><b>Tabla 1.</b> Niveles de referencia para material particulado (µg/m³)</caption>
+          <thead>
+            <tr><th scope="col">Contaminante</th><th scope="col">Tiempo de exposición</th><th scope="col" class="num">Colombia · Res. 2254 de 2017</th><th scope="col" class="num">OMS · Guía 2021</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PM10</td><td>24 horas</td><td class="num">75</td><td class="num">45</td></tr>
+            <tr><td>PM10</td><td>Anual</td><td class="num">50</td><td class="num">15</td></tr>
+            <tr><td>PM2.5</td><td>24 horas</td><td class="num">37</td><td class="num">15</td></tr>
+            <tr><td>PM2.5</td><td>Anual</td><td class="num">25</td><td class="num">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Fuentes: Copernicus Atmosphere Monitoring Service (CAMS) vía Open-Meteo; Ministerio de Ambiente, Resolución 2254 de 2017; OMS, Directrices mundiales de calidad del aire (2021).</p>
+    </div>
+  </section>
+
+  <!-- ===== 07 CLIMA REGIONAL ===== -->
+  <section id="clima" class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">07</span>Contexto</p>
+        <h2>El clima de La Guajira</h2>
+        <p class="sec-dek">Rasgos que condicionan el tiempo y la dispersión de contaminantes en la península.</p>
+      </header>
+      <div class="facts">
+        <article class="fact">
+          <h3>Vientos alisios del noreste</h3>
+          <p>El viento dominante sopla del NE, NNE y ENE, con velocidades típicas de 2 a 5 m/s en la zona carbonífera del sur y más intensas hacia la Alta Guajira.</p>
+        </article>
+        <article class="fact">
+          <h3>Régimen bimodal de lluvias</h3>
+          <p>Dos temporadas lluviosas (abril–mayo y septiembre–diciembre) y dos secas (enero–febrero y junio–agosto). La precipitación anual es baja, cerca de 400 mm en la zona media.</p>
+        </article>
+        <article class="fact">
+          <h3>Calor semiárido</h3>
+          <p>Temperaturas entre 13 y 37 °C, con promedio cercano a 29 °C, y humedad relativa media alrededor de 65 %.</p>
+        </article>
+        <article class="fact">
+          <h3>Polvo del Sahara e incendios</h3>
+          <p>La llegada de polvo sahariano y las quemas de biomasa influyen en la variación anual del material particulado en el norte de Colombia.</p>
+        </article>
+        <article class="fact">
+          <h3>Relieve que canaliza</h3>
+          <p>El valle del río Ranchería, entre la Sierra Nevada de Santa Marta y la Serranía del Perijá, encauza el flujo del aire y las emisiones de la minería a cielo abierto.</p>
+        </article>
+        <article class="fact">
+          <h3>Aerosol marino</h3>
+          <p>En la franja costera (Riohacha, Manaure, Uribia), el aerosol marino aporta sodio y cloruro al material particulado.</p>
+        </article>
+      </div>
+      <p class="src">Fuente: síntesis de publicaciones del grupo GISA (Rojano, Arregocés y Restrepo, 2024; ver sección de publicaciones).</p>
+    </div>
+  </section>
+
+  <!-- ===== 08 INVESTIGACIÓN ===== -->
+  <section id="investigacion" class="sec sec--ink">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">08</span>Grupo de Investigación GISA · Facultad de Ingeniería</p>
+        <h2>Líneas de investigación</h2>
+        <p class="sec-dek">Más de una década de estudio de la atmósfera de La Guajira, en alianza con el Grupo Procesos Fisicoquímicos Aplicados de la Universidad de Antioquia.</p>
+      </header>
+      <ol class="lines">
+        <li><h3>Material particulado y minería</h3><p>Caracterización de PST, PM10 y PM2.5, metales pesados, iones solubles y carbono orgánico y elemental en el área de influencia de la mina de carbón a cielo abierto más grande de Latinoamérica.</p></li>
+        <li><h3>Modelación de la dispersión</h3><p>Simulación del transporte de contaminantes con CALMET-CALPUFF y modelos tipo puff y gaussianos aplicados a fuentes mineras e industriales del departamento.</p></li>
+        <li><h3>Meteorología y capa límite</h3><p>Análisis de los factores meteorológicos que controlan las concentraciones y evaluación de esquemas de capa límite planetaria con el modelo WRF en el norte de Colombia.</p></li>
+        <li><h3>Teledetección satelital</h3><p>Comparación de mediciones en superficie con productos satelitales y de reanálisis (CAMS) para ampliar la cobertura del monitoreo.</p></li>
+        <li><h3>Salud ambiental</h3><p>Evaluación del riesgo para la salud por material particulado con AirQ+ y estimación de la fracción de ingesta en poblaciones cercanas a la minería.</p></li>
+        <li><h3>Eventos regionales</h3><p>Influencia de incendios forestales, polvo del Sahara y del confinamiento por COVID-19 en las redes de calidad del aire del Caribe colombiano.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 09 CIENCIA Y ACADEMIA ===== -->
+  <section id="academia" class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">09</span><span data-i18n="ac.eyebrow">Divulgación científica</span></p>
+        <h2 data-i18n="ac.title">Ciencia y Academia</h2>
+        <p class="sec-dek" data-i18n="ac.sub">Cada semana, un artículo académico de interés sobre el clima, el ambiente y la atmósfera de La Guajira, seleccionado por los profesores del grupo.</p>
+      </header>
+      <div class="academia" id="academiaList"><p class="muted">Cargando artículos…</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 10 PUBLICACIONES ===== -->
+  <section id="publicaciones" class="sec">
+    <div class="wrap">
+      <header class="sec-head sec-head--row">
+        <div>
+          <p class="kicker"><span class="sec-num">10</span>Producción científica</p>
+          <h2>Publicaciones</h2>
+        </div>
+        <div class="filters" id="pubFilters" role="group" aria-label="Filtrar por tema"></div>
+      </header>
+      <ol class="pubs" id="pubList"></ol>
+      <p class="src">Lista preliminar, compilada de bases públicas. Debe validarse con el Dr. Arregocés (autoría completa, DOI y publicaciones faltantes).</p>
+    </div>
+  </section>
+
+  <!-- ===== 11 DIRECTOR ===== -->
+  <section id="equipo" class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="sec-num">11</span>Dirección</p>
+        <h2>Director del proyecto</h2>
+      </header>
+      <article class="director">
+        <div class="director__mono" aria-hidden="true">HA</div>
+        <div class="director__body">
+          <h3>Dr. Heli A. Arregocés</h3>
+          <p class="director__role">Director del proyecto · Grupo de Investigación GISA</p>
+          <p>Investigador de la Facultad de Ingeniería de la Universidad de La Guajira. Su trabajo se centra en la calidad del aire, la meteorología y la modelación atmosférica en La Guajira y el Caribe colombiano: material particulado en zonas mineras, dispersión de contaminantes con CALPUFF y WRF, teledetección satelital y riesgo para la salud.</p>
+          <ul class="director__tags">
+            <li>Calidad del aire</li><li>Meteorología</li><li>Modelación atmosférica</li><li>Salud ambiental</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon" id="contacto">
+  <div class="wrap colophon__grid">
+    <div>
+      <p class="colophon__name">Observatorio Atmosférico de La Guajira</p>
+      <p>Universidad de La Guajira · Grupo de Investigación GISA · Programa de Ingeniería Ambiental · Facultad de Ingeniería</p>
+      <p>Km 3+354 vía Riohacha–Maicao, Riohacha, La Guajira, Colombia</p>
+    </div>
+    <div>
+      <h2 class="h-label">Fuentes de datos y créditos</h2>
+      <p>Pronóstico: media multimodelo de ECMWF, DWD ICON, Météo-France ARPEGE y GEM (ECCC), e índice UV del GFS (NOAA), vía <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Calidad del aire: Copernicus CAMS · Relieve: AWS Terrain Tiles · Mapa: Esri, © OpenStreetMap · Íconos: Meteocons (Bas Milius, MIT)</p>
+    </div>
+    <div>
+      <h2 class="h-label">Aviso</h2>
+      <p>Los datos mostrados son estimaciones de modelos y no sustituyen la información oficial del IDEAM ni de las autoridades ambientales.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="diseno/opcion-b/js/movimiento.js"></script>
+<script src="diseno/opcion-b/js/estaciones.js"></script>
+<script src="diseno/opcion-b/js/modelo.js"></script>
+<script src="js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "_instrucciones": "Escriba la traducción al wayuunaiki en el campo guc de cada texto. El campo es es solo de referencia. Un campo guc vacío se muestra en español.",
+  "idioma": "Wayuunaiki (guc)",
+  "textos": {
+    "nav.condiciones": {
+      "es": "Condiciones",
+      "guc": ""
+    },
+    "nav.mapas": {
+      "es": "Mapas 1 km",
+      "guc": ""
+    },
+    "nav.municipios": {
+      "es": "Municipios",
+      "guc": ""
+    },
+    "nav.alertas": {
+      "es": "Alertas",
+      "guc": ""
+    },
+    "nav.aire": {
+      "es": "Calidad del aire",
+      "guc": ""
+    },
+    "nav.investigacion": {
+      "es": "Investigación",
+      "guc": ""
+    },
+    "nav.academia": {
+      "es": "Ciencia y Academia",
+      "guc": ""
+    },
+    "nav.director": {
+      "es": "Director",
+      "guc": ""
+    },
+    "mapas.eyebrow": {
+      "es": "Modelo GISA · resolución de 1 km",
+      "guc": ""
+    },
+    "mapas.title": {
+      "es": "Mapas de La Guajira",
+      "guc": ""
+    },
+    "mapas.sub": {
+      "es": "Pronóstico horario para las próximas 48 horas en una malla de 1 km, unas diez veces más fina que los modelos globales. Elige una variable o un índice, mueve la línea de tiempo o dale reproducir.",
+      "guc": ""
+    },
+    "mun.eyebrow": {
+      "es": "Pronóstico horario · 15 municipios",
+      "guc": ""
+    },
+    "mun.title": {
+      "es": "Pronóstico por municipio",
+      "guc": ""
+    },
+    "al.eyebrow": {
+      "es": "Eventos y alertas comunitarias",
+      "guc": ""
+    },
+    "al.title": {
+      "es": "Alertas e índices de bienestar",
+      "guc": ""
+    },
+    "al.sub": {
+      "es": "Índices que traducen el pronóstico en riesgos concretos para la salud y el territorio: calor, radiación solar, disconfort térmico e incendios forestales.",
+      "guc": ""
+    },
+    "ac.eyebrow": {
+      "es": "Divulgación científica",
+      "guc": ""
+    },
+    "ac.title": {
+      "es": "Ciencia y Academia",
+      "guc": ""
+    },
+    "ac.sub": {
+      "es": "Cada semana, un artículo académico de interés sobre el clima, el ambiente y la atmósfera de La Guajira, seleccionado por los profesores del grupo.",
+      "guc": ""
+    }
+  }
+}

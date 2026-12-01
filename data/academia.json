@@ -1,0 +1,19 @@
+{
+  "_instrucciones": "Cada semana: mover 'destacado' al inicio de 'anteriores' y escribir el nuevo artículo en 'destacado'. Campos: semana, titulo, autores, revista, anio, url, resumen, temas.",
+  "destacado": {
+    "semana": "16 al 22 de noviembre de 2026",
+    "titulo": "Characterization of water-soluble ions in PM10 over an industrial area in northern Colombia: Temporal variations and correlation with satellite data",
+    "autores": "R. Rojano, H. A. Arregocés y G. Restrepo",
+    "revista": "Heliyon 10(6), e28159",
+    "anio": 2024,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10956067",
+    "resumen": "Durante seis meses se midió el material particulado PM10 en estaciones alrededor de la mina de carbón a cielo abierto del Cerrejón. Sulfato, sodio y amonio sumaron cerca del 75 % de los iones solubles, que a su vez representan alrededor del 20 % de la masa del PM10. El sulfato medido en superficie se correlacionó con el espesor óptico de aerosoles de sulfato del satélite (CAMS), lo que muestra que los datos satelitales pueden complementar el monitoreo en tierra. El sodio y el cloruro reflejan el aporte del aerosol marino del Caribe.",
+    "temas": ["Calidad del aire", "Minería", "Satélites", "Aerosol marino"]
+  },
+  "anteriores": [],
+  "proximos_temas": [
+    "El fenómeno de El Niño y la sequía en La Guajira",
+    "Vegetación xerofítica: cómo se adapta al clima semiárido",
+    "Calor extremo y salud en la Alta Guajira"
+  ]
+}
