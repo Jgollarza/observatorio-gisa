@@ -16,9 +16,14 @@ const state = { selected: "riohacha", tempChart: null, aqChart: null, pubTag: "a
 /* ---------- Utilidades ---------- */
 const $ = (sel) => document.querySelector(sel);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? "--" : Number(v).toFixed(d).replace(".", ","));
+// Idioma (js/idioma.js): GI.L(es, en), GI.T(texto), GI.loc, GI.num
+const _GI = () => window.GI || { ui: "es", loc: "es-CO", T: (x) => x, L: (a) => a, num: (v, d) => Number(v).toFixed(d).replace(".", ",") };
+const LL = (es, en) => _GI().L(es, en);
+const TT = (x) => _GI().T(x);
+const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? "--" : _GI().num(v, d));
 const DIRS16 = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
-const dirName = (deg) => DIRS16[Math.round(((deg % 360) / 22.5)) % 16];
+const DIRS16_EN = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const dirName = (deg) => (_GI().ui === "en" ? DIRS16_EN : DIRS16)[Math.round(((deg % 360) / 22.5)) % 16];
 
 // Código WMO → [descripción, ícono de día, ícono de noche] (íconos animados Meteocons en assets/icons)
 const WMO = {
@@ -37,8 +42,8 @@ const ICONS = "assets/icons/";
 // Devuelve [descripción, ruta del ícono]
 const wmo = (c, isDay = 1) => {
   const w = WMO[c];
-  if (!w) return ["Sin dato", ICONS + "thermometer.svg"];
-  return [w[0], ICONS + (isDay ? w[1] : w[2]) + ".svg"];
+  if (!w) return [TT("Sin dato"), ICONS + "thermometer.svg"];
+  return [TT(w[0]), ICONS + (isDay ? w[1] : w[2]) + ".svg"];
 };
 
 // Respuestas recibidas en esta sesión (sirve para generar data/snapshot.json)
@@ -50,12 +55,13 @@ function loadSnapshot() {
 }
 function showSnapshotNotice(takenAt) {
   if (document.getElementById("snapshotNotice")) return;
-  const d = takenAt ? new Date(takenAt).toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" }) : "";
+  const d = takenAt ? new Date(takenAt).toLocaleString(_GI().loc, { dateStyle: "long", timeStyle: "short" }) : "";
   const el = document.createElement("div");
   el.id = "snapshotNotice";
   el.className = "snapshot-notice";
   el.setAttribute("role", "status");
-  el.innerHTML = `<span><b>Vista previa.</b> Datos de estaciones capturados el ${d.replace(/\.$/, "")}. En el sitio publicado se actualizan en vivo cada 15 minutos.</span><button type="button" aria-label="Cerrar aviso">×</button>`;
+  el.innerHTML = LL(`<span><b>Vista previa.</b> Datos de estaciones capturados el ${d.replace(/\.$/, "")}. En el sitio publicado se actualizan en vivo cada 15 minutos.</span><button type="button" aria-label="Cerrar aviso">×</button>`,
+    `<span><b>Preview.</b> Station data captured on ${d}. On the published site they update live every 15 minutes.</span><button type="button" aria-label="Close notice">×</button>`);
   el.querySelector("button").addEventListener("click", () => el.remove());
   document.body.appendChild(el);
 }
@@ -81,10 +87,10 @@ async function getJSON(url) {
 // Clasificación según Res. 2254/2017 (24 h) y guía OMS 2021 (24 h)
 function classifyPM(value, kind) {
   const lim = kind === "pm10" ? { who: 45, col: 75 } : { who: 15, col: 37 };
-  if (value == null) return ["", "Sin dato"];
-  if (value <= lim.who) return ["good", "Dentro de la guía OMS"];
-  if (value <= lim.col) return ["moderate", "Sobre la guía OMS, dentro de la norma nacional"];
-  return ["bad", "Sobre la norma colombiana"];
+  if (value == null) return ["", LL("Sin dato", "No data")];
+  if (value <= lim.who) return ["good", LL("Dentro de la guía OMS", "Within the WHO guideline")];
+  if (value <= lim.col) return ["moderate", LL("Sobre la guía OMS, dentro de la norma nacional", "Above the WHO guideline, within the national standard")];
+  return ["bad", LL("Sobre la norma colombiana", "Above the Colombian standard")];
 }
 
 /* ---------- Condiciones actuales (todas las estaciones) ---------- */
@@ -112,9 +118,9 @@ async function loadCurrentAll() {
       btn.dataset.id = s.id;
       btn.innerHTML = `
         <img class="srow__icon" src="${icon}" alt="${desc}" title="${desc}" width="44" height="44">
-        <span class="srow__name"><b>${s.name}</b><small>${s.zone}</small></span>
+        <span class="srow__name"><b>${s.name}</b><small>${TT(s.zone)}</small></span>
         <span class="srow__t">${fmt(c.temperature_2m, 1)}°</span>
-        <span class="srow__m"><span>HR <b>${fmt(c.relative_humidity_2m)} %</b></span><span>Viento <b>${fmt(c.wind_speed_10m, 1)} m/s ${c.wind_direction_10m != null ? dirName(c.wind_direction_10m) : ""}</b></span><span>PM10 <b>${fmt(a.pm10)}</b> · PM2.5 <b>${fmt(a.pm2_5)}</b></span></span>`;
+        <span class="srow__m"><span>${LL("HR", "RH")} <b>${fmt(c.relative_humidity_2m)} %</b></span><span>${LL("Viento", "Wind")} <b>${fmt(c.wind_speed_10m, 1)} m/s ${c.wind_direction_10m != null ? dirName(c.wind_direction_10m) : ""}</b></span><span>PM10 <b>${fmt(a.pm10)}</b> · PM2.5 <b>${fmt(a.pm2_5)}</b></span></span>`;
       btn.addEventListener("click", () => selectStation(s.id, true));
       box.appendChild(btn);
     });
@@ -122,7 +128,7 @@ async function loadCurrentAll() {
     window.updateMap?.();
     window.fx?.refresh(box);
   } catch (err) {
-    box.innerHTML = `<div class="error-box">No fue posible cargar los datos en este momento (${err.message}). Intenta recargar la página.</div>`;
+    box.innerHTML = `<div class="error-box">${LL("No fue posible cargar los datos en este momento", "The data could not be loaded right now")} (${err.message}). ${LL("Intenta recargar la página.", "Try reloading the page.")}</div>`;
   }
 }
 
@@ -158,7 +164,7 @@ async function loadStationDetail() {
     });
     renderWindRose(sp.slice(-168), dr.slice(-168));
   } catch (err) {
-    $("#dailyStrip").innerHTML = `<div class="error-box">No se pudo cargar el pronóstico (${err.message}).</div>`;
+    $("#dailyStrip").innerHTML = `<div class="error-box">${LL("No se pudo cargar el pronóstico", "The forecast could not be loaded")} (${err.message}).</div>`;
   }
 
   try {
@@ -166,7 +172,7 @@ async function loadStationDetail() {
     renderAQNow(aq.current);
     renderAQChart(aq.hourly);
   } catch (err) {
-    $("#aqNow").innerHTML = `<div class="error-box">No se pudo cargar la calidad del aire (${err.message}).</div>`;
+    $("#aqNow").innerHTML = `<div class="error-box">${LL("No se pudo cargar la calidad del aire", "Air quality could not be loaded")} (${err.message}).</div>`;
   }
 }
 
@@ -176,7 +182,7 @@ function renderDaily(d) {
     const date = new Date(t + "T12:00:00");
     const cls = t < today ? "is-past" : t === today ? "is-today" : "";
     const [desc, icon] = wmo(d.weather_code[i]);
-    const name = t === today ? "Hoy" : date.toLocaleDateString("es-CO", { weekday: "short", day: "numeric" });
+    const name = t === today ? LL("Hoy", "Today") : date.toLocaleDateString(_GI().loc, { weekday: "short", day: "numeric" });
     return `<div class="day ${cls}" title="${desc}">
       <div class="day__name">${name}</div>
       <img class="day__icon" src="${icon}" alt="${desc}" loading="lazy">
@@ -197,7 +203,7 @@ function chartDefaults() {
 
 function renderTempChart(d) {
   chartDefaults();
-  const labels = d.time.map((t) => new Date(t + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "short" }));
+  const labels = d.time.map((t) => new Date(t + "T12:00:00").toLocaleDateString(_GI().loc, { day: "numeric", month: "short" }));
   const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
   const todayIdx = d.time.indexOf(today);
   if (state.tempChart) state.tempChart.destroy();
@@ -205,9 +211,9 @@ function renderTempChart(d) {
     data: {
       labels,
       datasets: [
-        { type: "line", label: "Máx (°C)", data: d.temperature_2m_max, borderColor: css("--sun"), backgroundColor: css("--sun"), tension: .35, pointRadius: 2, yAxisID: "y" },
-        { type: "line", label: "Mín (°C)", data: d.temperature_2m_min, borderColor: css("--accent"), backgroundColor: css("--accent"), tension: .35, pointRadius: 2, yAxisID: "y" },
-        { type: "bar", label: "Lluvia (mm)", data: d.precipitation_sum, backgroundColor: "rgba(63,140,201,.35)", borderRadius: 4, yAxisID: "y1" },
+        { type: "line", label: LL("Máx (°C)", "High (°C)"), data: d.temperature_2m_max, borderColor: css("--sun"), backgroundColor: css("--sun"), tension: .35, pointRadius: 2, yAxisID: "y" },
+        { type: "line", label: LL("Mín (°C)", "Low (°C)"), data: d.temperature_2m_min, borderColor: css("--accent"), backgroundColor: css("--accent"), tension: .35, pointRadius: 2, yAxisID: "y" },
+        { type: "bar", label: LL("Lluvia (mm)", "Rain (mm)"), data: d.precipitation_sum, backgroundColor: "rgba(63,140,201,.35)", borderRadius: 4, yAxisID: "y1" },
       ],
     },
     options: {
@@ -232,7 +238,7 @@ const todayLinePlugin = {
     const ctx = chart.ctx;
     ctx.save(); ctx.strokeStyle = css("--muted"); ctx.setLineDash([4, 4]); ctx.beginPath();
     ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
-    ctx.fillStyle = css("--muted"); ctx.font = `11px ${css("--font")}`; ctx.fillText("Hoy", x + 4, top + 12);
+    ctx.fillStyle = css("--muted"); ctx.font = `11px ${css("--font")}`; ctx.fillText(LL("Hoy", "Today"), x + 4, top + 12);
     ctx.restore();
   },
 };
@@ -254,7 +260,7 @@ function renderWindRose(speeds, dirs) {
     const b = bins.findIndex((x) => v < x.max);
     counts[sector][b]++;
   });
-  if (!total) { $("#windRose").innerHTML = `<p class="muted">Sin datos de viento.</p>`; return; }
+  if (!total) { $("#windRose").innerHTML = `<p class="muted">${LL("Sin datos de viento.", "No wind data.")}</p>`; return; }
 
   const pct = counts.map((row) => row.map((c) => (c / total) * 100));
   const maxPct = Math.max(...pct.map((r) => r.reduce((a, b) => a + b, 0)), 5);
@@ -264,12 +270,12 @@ function renderWindRose(speeds, dirs) {
   const rad = (p) => (p / maxRing) * R;
   const pt = (r, a) => [C + r * Math.sin(a), C - r * Math.cos(a)];
 
-  let svg = `<svg viewBox="0 0 340 340" role="img" aria-label="Rosa de vientos">`;
+  let svg = `<svg viewBox="0 0 340 340" role="img" aria-label="${LL("Rosa de vientos", "Wind rose")}">`;
   for (let r = ringStep; r <= maxRing; r += ringStep) {
     svg += `<circle cx="${C}" cy="${C}" r="${rad(r)}" fill="none" stroke="${css("--line")}" />`;
     svg += `<text x="${C + 3}" y="${C - rad(r) + 11}" font-size="9" fill="${css("--muted")}">${r}%</text>`;
   }
-  ["N", "E", "S", "O"].forEach((l, i) => {
+  (_GI().ui === "en" ? ["N", "E", "S", "W"] : ["N", "E", "S", "O"]).forEach((l, i) => {
     const [x, y] = pt(R + 18, (i * Math.PI) / 2);
     svg += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="${css("--text")}">${l}</text>`;
   });
@@ -282,7 +288,7 @@ function renderWindRose(speeds, dirs) {
       const r0 = rad(acc), r1 = rad(acc + p);
       acc += p;
       const [x1, y1] = pt(r0, a - half), [x2, y2] = pt(r1, a - half), [x3, y3] = pt(r1, a + half), [x4, y4] = pt(r0, a + half);
-      svg += `<path d="M${x1},${y1} L${x2},${y2} A${r1},${r1} 0 0 1 ${x3},${y3} L${x4},${y4} A${r0},${r0} 0 0 0 ${x1},${y1}Z" fill="${colors[b]}" stroke="${css("--surface")}" stroke-width=".6"><title>${DIRS16[s]} · ${bins[b].label} m/s: ${p.toFixed(1)}%</title></path>`;
+      svg += `<path d="M${x1},${y1} L${x2},${y2} A${r1},${r1} 0 0 1 ${x3},${y3} L${x4},${y4} A${r0},${r0} 0 0 0 ${x1},${y1}Z" fill="${colors[b]}" stroke="${css("--surface")}" stroke-width=".6"><title>${(_GI().ui === "en" ? DIRS16_EN : DIRS16)[s]} · ${bins[b].label} m/s: ${p.toFixed(1)}%</title></path>`;
     });
   });
   svg += `</svg>`;
@@ -293,15 +299,15 @@ function renderWindRose(speeds, dirs) {
   const legend = bins.map((b, i) => `<span><i style="background:${colors[i]}"></i>${b.label}</span>`).join("");
   $("#windRose").innerHTML = svg +
     `<div class="windrose__legend">${legend}</div>
-     <p class="muted" style="font-size:.82rem;margin-top:8px">Dirección dominante: <b>${DIRS16[dom]}</b> · Calmas (&lt; 0,5 m/s): ${((calm / total) * 100).toFixed(1)}%</p>`;
+     <p class="muted" style="font-size:.82rem;margin-top:8px">${LL("Dirección dominante", "Prevailing direction")}: <b>${(_GI().ui === "en" ? DIRS16_EN : DIRS16)[dom]}</b> · ${LL("Calmas (&lt; 0,5 m/s)", "Calms (&lt; 0.5 m/s)")}: ${fmt((calm / total) * 100, 1)}%</p>`;
   window.fx?.windrose($("#windRose svg"));
 }
 
 /* ---------- Calidad del aire ---------- */
 function renderAQNow(c) {
   const tiles = [
-    { k: "pm10", label: "PM10 actual", v: c.pm10, icon: "dust" },
-    { k: "pm2_5", label: "PM2.5 actual", v: c.pm2_5, icon: "smoke" },
+    { k: "pm10", label: LL("PM10 actual", "Current PM10"), v: c.pm10, icon: "dust" },
+    { k: "pm2_5", label: LL("PM2.5 actual", "Current PM2.5"), v: c.pm2_5, icon: "smoke" },
   ];
   let html = tiles.map((t) => {
     const [cls, status] = classifyPM(t.v, t.k === "pm10" ? "pm10" : "pm25");
@@ -314,9 +320,9 @@ function renderAQNow(c) {
   }).join("");
   html += `<div class="aq-tile">
       <img src="${ICONS}dust-wind.svg" alt="">
-      <div class="aq-tile__label">Polvo mineral (incl. Sahara)</div>
+      <div class="aq-tile__label">${LL("Polvo mineral (incl. Sahara)", "Mineral dust (incl. Sahara)")}</div>
       <div class="aq-tile__value">${fmt(c.dust)} <small>µg/m³</small></div>
-      <div class="aq-tile__status muted">Estimación CAMS</div>
+      <div class="aq-tile__status muted">${LL("Estimación CAMS", "CAMS estimate")}</div>
     </div>`;
   $("#aqNow").innerHTML = html;
   window.fx?.stagger("#aqNow .aq-tile");
@@ -327,7 +333,7 @@ function renderAQChart(h) {
   const labels = h.time.map((t) => new Date(t));
   const nowIdx = h.time.findIndex((t) => new Date(t).getTime() > Date.now());
   if (state.aqChart) state.aqChart.destroy();
-  const lbl = labels.map((d) => d.toLocaleString("es-CO", { day: "numeric", month: "short", hour: "2-digit" }));
+  const lbl = labels.map((d) => d.toLocaleString(_GI().loc, { day: "numeric", month: "short", hour: "2-digit" }));
   state.aqChart = new Chart($("#aqChart"), {
     type: "line",
     data: {
@@ -335,8 +341,8 @@ function renderAQChart(h) {
       datasets: [
         { label: "PM10", data: h.pm10, borderColor: css("--accent"), backgroundColor: "transparent", pointRadius: 0, borderWidth: 2, tension: .3 },
         { label: "PM2.5", data: h.pm2_5, borderColor: css("--sun"), backgroundColor: "transparent", pointRadius: 0, borderWidth: 2, tension: .3 },
-        { label: "Polvo", data: h.dust, borderColor: "#a07a4a", borderDash: [4, 3], backgroundColor: "transparent", pointRadius: 0, borderWidth: 1.5, tension: .3 },
-        { label: "Guía OMS PM10 (24 h)", data: h.time.map(() => 45), borderColor: css("--bad"), borderDash: [6, 4], pointRadius: 0, borderWidth: 1 },
+        { label: LL("Polvo", "Dust"), data: h.dust, borderColor: "#a07a4a", borderDash: [4, 3], backgroundColor: "transparent", pointRadius: 0, borderWidth: 1.5, tension: .3 },
+        { label: LL("Guía OMS PM10 (24 h)", "WHO PM10 guideline (24 h)"), data: h.time.map(() => 45), borderColor: css("--bad"), borderDash: [6, 4], pointRadius: 0, borderWidth: 1 },
       ],
     },
     options: {
@@ -355,8 +361,9 @@ function renderAQChart(h) {
 
 /* ---------- Publicaciones ---------- */
 function renderPubs() {
+  if (window.__pubsFromJSON) return; // la lista viene de data/publicaciones.json (js/contenido.js)
   $("#pubFilters").innerHTML = Object.entries(PUB_TAGS).map(([k, v]) =>
-    `<button class="chip ${k === state.pubTag ? "is-active" : ""}" data-tag="${k}">${v}</button>`).join("");
+    `<button class="chip ${k === state.pubTag ? "is-active" : ""}" data-tag="${k}">${TT(v)}</button>`).join("");
   document.querySelectorAll("#pubFilters .chip").forEach((b) =>
     b.addEventListener("click", () => { state.pubTag = b.dataset.tag; renderPubs(); }));
 
@@ -365,11 +372,11 @@ function renderPubs() {
     .sort((a, b) => (b.year || 0) - (a.year || 0));
   $("#pubList").innerHTML = list.map((p) => `
     <li class="pub">
-      <div class="pub__year">${p.year || "s. f."}</div>
+      <div class="pub__year">${p.year || LL("s. f.", "n.d.")}</div>
       <div>
         <div class="pub__title">${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>` : p.title}</div>
         <div class="pub__meta">${p.authors} · <em>${p.venue}</em></div>
-        ${p.tags.map((t) => `<span class="pub__tag">${PUB_TAGS[t]}</span>`).join(" ")}
+        ${p.tags.map((t) => `<span class="pub__tag">${TT(PUB_TAGS[t])}</span>`).join(" ")}
       </div>
     </li>`).join("");
   window.fx?.stagger("#pubList .pub");
@@ -397,6 +404,9 @@ function init() {
   loadStationDetail();
   // Refresco cada 15 minutos
   setInterval(loadCurrentAll, 15 * 60 * 1000);
+  // Idioma y tema: se vuelven a pedir los datos (quedan en caché del navegador) y se redibuja
+  window.GI?.on(() => { renderPubs(); loadCurrentAll(); loadStationDetail(); window.updateMap?.(); });
+  window.GI?.onTheme(() => { loadStationDetail(); window.updateMap?.(); });
 }
 
 document.addEventListener("DOMContentLoaded", init);

@@ -135,9 +135,18 @@ function initMap() {
       esri("Reference/World_Boundaries_and_Places", ""),
     ]),
   };
-  bases["Oscuro"].addTo(map);
-  el.classList.add("base-dark");
-  map.on("baselayerchange", (e) => el.classList.toggle("base-dark", e.name === "Oscuro"));
+  // El mapa base sigue al tema de la página (claro u oscuro) hasta que el visitante elija otro
+  let baseNow = window.GI && GI.theme === "light" ? "Claro" : "Oscuro", baseByUser = false;
+  bases[baseNow].addTo(map);
+  el.classList.toggle("base-dark", baseNow === "Oscuro");
+  map.on("baselayerchange", (e) => { baseNow = e.name; baseByUser = true; el.classList.toggle("base-dark", e.name === "Oscuro"); });
+  window.GI?.onTheme((t) => {
+    if (baseByUser) return;
+    const next = t === "light" ? "Claro" : "Oscuro";
+    if (next === baseNow) return;
+    map.removeLayer(bases[baseNow]); bases[next].addTo(map); baseNow = next;
+    el.classList.toggle("base-dark", next === "Oscuro");
+  });
   L.control.layers(bases, null, { position: "bottomleft" }).addTo(map);
 
   // Zonas de referencia (mina y municipios del área de influencia)

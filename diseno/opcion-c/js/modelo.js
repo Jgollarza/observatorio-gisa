@@ -14,22 +14,32 @@
   /* ---------- Utilidades ---------- */
   const $ = (s) => document.querySelector(s);
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
-  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  const DIRS = ["norte", "nor-noreste", "noreste", "este-noreste", "este", "este-sureste", "sureste", "sur-sureste", "sur", "sur-suroeste", "suroeste", "oeste-suroeste", "oeste", "oeste-noroeste", "noroeste", "nor-noroeste"];
-  const DIRS16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
-  const dirLong = (d) => DIRS[Math.round(((d % 360) / 22.5)) % 16];
-  const dirShort = (d) => DIRS16[Math.round(((d % 360) / 22.5)) % 16];
+  // Idioma (ver js/idioma.js). Si GI no existe, todo queda en español.
+  const GI = window.GI || { ui: "es", loc: "es-CO", T: (x) => x, L: (a) => a, num: (v, d = 1) => (v == null ? "--" : Number(v).toFixed(d).replace(".", ",")), on() {}, onTheme() {}, theme: "dark", ready: Promise.resolve() };
+  const EN = () => GI.ui === "en";
+  const T = (x) => GI.T(x), L = (a, b) => GI.L(a, b);
+  const DIAS = { es: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] };
+  const MESES = { es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] };
+  const DIRS = { es: ["norte", "nor-noreste", "noreste", "este-noreste", "este", "este-sureste", "sureste", "sur-sureste", "sur", "sur-suroeste", "suroeste", "oeste-suroeste", "oeste", "oeste-noroeste", "noroeste", "nor-noroeste"],
+    en: ["north", "north-northeast", "northeast", "east-northeast", "east", "east-southeast", "southeast", "south-southeast", "south", "south-southwest", "southwest", "west-southwest", "west", "west-northwest", "northwest", "north-northwest"] };
+  const DIRS16 = { es: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"], en: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"] };
+  const dirLong = (d) => DIRS[GI.ui][Math.round(((d % 360) / 22.5)) % 16];
+  const dirShort = (d) => DIRS16[GI.ui][Math.round(((d % 360) / 22.5)) % 16];
+  const fromDir = (d) => L(`del ${dirLong(d)}`, `from the ${dirLong(d)}`);
+  const NS = (lat, lon) => L(`${lat.toFixed(3).replace(".", ",")}° N · ${Math.abs(lon).toFixed(3).replace(".", ",")}° O`, `${lat.toFixed(3)}° N · ${Math.abs(lon).toFixed(3)}° W`);
   const parseT = (s) => { const [d, h] = s.split("T"); const [y, m, dd] = d.split("-").map(Number); return { y, m, d: dd, h: Number(h.slice(0, 2)), date: d }; };
-  const hourTxt = (h) => `${h % 12 || 12}:00 ${h < 12 ? "a. m." : "p. m."}`;
-  const dayName = (date) => { const [y, m, d] = date.split("-").map(Number); const dt = new Date(y, m - 1, d, 12); return `${DIAS[dt.getDay()]} ${d} ${MESES[m - 1]}`; };
+  const hourTxt = (h) => (EN() ? `${h % 12 || 12}:00 ${h < 12 ? "AM" : "PM"}` : `${h % 12 || 12}:00 ${h < 12 ? "a. m." : "p. m."}`);
+  const dayName = (date) => { const [y, m, d] = date.split("-").map(Number); const dt = new Date(y, m - 1, d, 12);
+    return EN() ? `${DIAS.en[dt.getDay()]} ${MESES.en[m - 1]} ${d}` : `${DIAS.es[dt.getDay()]} ${d} ${MESES.es[m - 1]}`; };
   const tLabel = (s) => { const p = parseT(s); return `${dayName(p.date)}, ${hourTxt(p.h)}`; };
   const relDay = (date, today) => {
     const a = new Date(date + "T12:00"), b = new Date(today + "T12:00");
     const n = Math.round((a - b) / 864e5);
+    if (EN()) return n === 0 ? "today" : n === 1 ? "tomorrow" : n === 2 ? "the day after tomorrow" : n === -1 ? "yesterday" : dayName(date);
     return n === 0 ? "hoy" : n === 1 ? "mañana" : n === 2 ? "pasado mañana" : n === -1 ? "ayer" : dayName(date);
   };
-  const r1 = (v, d = 1) => (v == null || Number.isNaN(v) ? "--" : Number(v).toFixed(d).replace(".", ","));
+  const cap = (x) => x.replace(/^\w/, (c) => c.toUpperCase());
+  const r1 = (v, d = 1) => GI.num(v, d);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const absURL = (p) => new URL(p, document.baseURI).href;
@@ -93,7 +103,7 @@
     uv: [[2.5, "Bajo", "#3eaf3e"], [5.5, "Moderado", "#f5d300"], [7.5, "Alto", "#f08a00"], [10.5, "Muy alto", "#d8241c"], [Infinity, "Extremo", "#7b3fa0"]],
     fwi: [[5, "Bajo", "#2e9e5b"], [10, "Moderado", "#9acd32"], [20, "Alto", "#ffd500"], [30, "Muy alto", "#ff8c00"], [Infinity, "Extremo", "#d7191c"]],
   };
-  const catOf = (key, v) => (CATS[key] || []).find((c) => v < c[0]) || [0, "Sin dato", "#999"];
+  const catOf = (key, v) => { const c = (CATS[key] || []).find((x) => v < x[0]) || [0, "Sin dato", "#999"]; return [c[0], T(c[1]), c[2]]; };
   const textOn = (hex) => { const n = parseInt(hex.slice(1, 7), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150 ? "#10202b" : "#ffffff"; };
   const shown = (v, dec = 0) => Math.round(v * 10 ** dec) / 10 ** dec;
   const chip = (key, v, dec = 0, suffix = "") => { const c = catOf(key, shown(v, dec)); return `<span class="cat-chip" style="background:${c[2]};color:${textOn(c[2])}" title="${c[1]}">${r1(v, dec)}${suffix}</span>`; };
@@ -136,6 +146,25 @@
     fwi: `Sistema canadiense del Índice Meteorológico de Incendios (Van Wagner, 1987), calculado al mediodía con temperatura, humedad, viento y lluvia de 24 h. Usa factores de duración del día para el trópico (Lawson y Armitage, 2008). Los códigos de humedad del combustible se arrastran de un día a otro.`,
     elev: `Elevación media de cada celda de 1 km a partir de las teselas públicas de terreno de AWS (SRTM, ~150 m). El sombreado del mapa usa las mismas teselas a mayor detalle.`,
   };
+
+  const DOWNSCALE_EN = "Mean of four global models (ECMWF IFS 9 km, DWD ICON, Météo-France ARPEGE and Canada's GEM), chosen because they had the smallest errors against 12 IDEAM stations in La Guajira, bilinearly interpolated to 1 km cells";
+  const METHOD_EN = {
+    temp: `${DOWNSCALE_EN} and corrected for the real elevation of each cell with the vertical temperature gradient: <code>T = T<sub>model</sub> − 6.5 °C/km × Δz</code>.`,
+    rh: `${DOWNSCALE_EN}. The dew point is corrected for elevation (−1.8 °C/km) and humidity is recomputed with the Magnus formula: <code>RH = 100 · e<sub>s</sub>(T<sub>d</sub>) / e<sub>s</sub>(T)</code>.`,
+    wind: `${DOWNSCALE_EN}. Direction is interpolated by components (u, v) so that angles are not averaged. The animated particles follow the wind of the selected hour.`,
+    precip: `${DOWNSCALE_EN}. Rain in each hour, in millimetres.`,
+    precip_acc: `Sum of hourly rain from the current hour to the selected hour.`,
+    pressure: `${DOWNSCALE_EN}. Pressure reduced to sea level (hPa).`,
+    radiation: `${DOWNSCALE_EN}. Shortwave radiation reaching the surface (W/m²).`,
+    uv: `UV index from NOAA's GFS model (the other four models do not publish it), bilinearly interpolated to 1 km cells, increased by 7 % per 1000 m of elevation (WHO). WHO scale: low (0–2), moderate (3–5), high (6–7), very high (8–10), extreme (11+).`,
+    uv_time: `Minutes to sunburn on unprotected skin: <code>t = MED / (UVI × 0.025 W/m² × 60)</code>, with a minimal erythemal dose (MED) of 300 J/m² for skin type III. One UV index unit equals 0.025 W/m² of erythemal irradiance (WHO, 2002). WHO gives an MED range of 150 to 2000 J/m² depending on skin type and uses 200 J/m² for the most sensitive skin (WHO, EHC 160); the other skin types use the lower limit of their range (Fitzpatrick, 1988), the most protective criterion. Capped at 240 min.`,
+    heat_index: `Heat index of the US National Weather Service (Rothfusz equation with NWS adjustments), from temperature and relative humidity. Categories: caution (27–32 °C), extreme caution (32–41), danger (41–54), extreme danger (54+).`,
+    humidex: `Environment Canada index: <code>H = T + 0.5555 × (6.11 · e<sup>5417.753 (1/273.16 − 1/T<sub>d</sub>)</sup> − 10)</code>, with T<sub>d</sub> in kelvin.`,
+    thom: `Thom discomfort index (1959): <code>DI = T − 0.55 × (1 − 0.01 RH) × (T − 14.5)</code>. Categories from Giles et al. (1990).`,
+    fwi: `Canadian Fire Weather Index system (Van Wagner, 1987), computed at noon with temperature, humidity, wind and 24 h rain. It uses day-length factors for the tropics (Lawson and Armitage, 2008). Fuel moisture codes carry over from one day to the next.`,
+    elev: `Mean elevation of each 1 km cell from AWS public terrain tiles (SRTM, ~150 m). The map shading uses the same tiles at higher detail.`,
+  };
+  const method = (k) => (EN() ? METHOD_EN[k] : METHOD[k]) || "";
 
   /* ---------- Variables en el riel lateral ---------- */
   const ICON = {
@@ -216,6 +245,11 @@
     try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
   }
 
+  const MAPPAL = {
+    dark: { sea: "#0b2531", col: "#1b2623", other: "#141d1b", border: "#5e6f66", outline: "#efdcb2", shadow: "rgba(3,8,10,0.78)", hi: "rgba(255,240,214,0.12)", acc: "rgba(3,8,10,0.3)", shade: 0.95 },
+    light: { sea: "#c9dee5", col: "#efe8d8", other: "#e2dccd", border: "#9c9483", outline: "#7a3f0e", shadow: "rgba(74,58,36,0.5)", hi: "rgba(255,255,255,0.45)", acc: "rgba(74,58,36,0.18)", shade: 0.55 },
+  };
+
   /* ---------- Adaptador MapLibre ---------- */
   function maplibreAdapter(el, geo) {
     return new Promise((resolve, reject) => {
@@ -295,6 +329,18 @@
           document.body.classList.toggle("no-dem", on);
         },
         resize: () => map.resize(),
+        setTheme(t) {
+          const p = MAPPAL[t] || MAPPAL.dark;
+          if (!map.getLayer("land")) return;
+          map.setPaintProperty("bg", "background-color", p.sea);
+          map.setPaintProperty("land", "fill-color", ["case", ["==", ["get", "name"], "Colombia"], p.col, p.other]);
+          map.setPaintProperty("borders", "line-color", p.border);
+          map.setPaintProperty("guajira", "line-color", p.outline);
+          map.setPaintProperty("relief", "hillshade-shadow-color", p.shadow);
+          map.setPaintProperty("relief", "hillshade-highlight-color", p.hi);
+          map.setPaintProperty("relief", "hillshade-accent-color", p.acc);
+          if (map.getLayer("localshade")) map.setPaintProperty("localshade", "raster-opacity", p.shade);
+        },
         fit: () => map.fitBounds([[b.w, b.s], [b.e, b.n]], { padding: mapPadding(), duration: 0 }),
         isMoving: () => map.isMoving(),
         container: el,
@@ -357,8 +403,8 @@
       style: (f) => ({ color: "#5e6f66", weight: 0.8, fillColor: f.properties.name === "Colombia" ? "#1b2623" : "#141d1b", fillOpacity: 1 }) }).addTo(map);
     const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { pane: "sat", maxZoom: 17, attribution: "Imágenes © Esri, Maxar" });
     const overlay = L.imageOverlay(fieldCanvas.toDataURL(), [[b.s, b.w], [b.n, b.e]], { pane: "model", opacity: 0.82, className: "terra-overlay" }).addTo(map);
-    L.imageOverlay(absURL(ASSET + "relieve-sombra.png"), [[sh.south, sh.west], [sh.north, sh.east]], { pane: "shade", opacity: 0.95 }).addTo(map);
-    L.geoJSON(geo.guajira, { pane: "lines", interactive: false, style: { color: "#efdcb2", weight: 1.6, fill: false, opacity: 0.92 } }).addTo(map);
+    const shade = L.imageOverlay(absURL(ASSET + "relieve-sombra.png"), [[sh.south, sh.west], [sh.north, sh.east]], { pane: "shade", opacity: 0.95 }).addTo(map);
+    const outline = L.geoJSON(geo.guajira, { pane: "lines", interactive: false, style: { color: "#efdcb2", weight: 1.6, fill: false, opacity: 0.92 } }).addTo(map);
     document.body.classList.add("no-dem");
     return {
       kind: "leaflet", map,
@@ -376,6 +422,12 @@
       zoomIn: () => map.zoomIn(), zoomOut: () => map.zoomOut(),
       flyTo: (lng, lat, z) => map.flyTo([lat, lng], z, { duration: reduceMotion ? 0 : 1 }),
       has3D: false, set3D() {}, useLocalShade() {},
+      setTheme(t) {
+        const p = MAPPAL[t] || MAPPAL.dark;
+        el.style.background = p.sea;
+        land.setStyle((f) => ({ color: p.border, fillColor: f.properties.name === "Colombia" ? p.col : p.other }));
+        outline.setStyle({ color: p.outline }); shade.setOpacity(p.shade);
+      },
       resize: () => map.invalidateSize(),
       fit: () => { const p = mapPadding(); map.fitBounds([[b.s, b.w], [b.n, b.e]], { paddingTopLeft: [p.left, p.top], paddingBottomRight: [p.right, p.bottom], animate: false }); },
       isMoving: () => false,
@@ -597,7 +649,7 @@
     if (val == null) return null;
     const z = valueAtCell("elev", k, 0);
     let extra = "";
-    if (v.key === "wind") { const d = valueAtCell("wind_dir", k, st); if (d != null) extra = `del ${dirLong(d)} · ${r1(val * 3.6, 0)} km/h`; }
+    if (v.key === "wind") { const d = valueAtCell("wind_dir", k, st); if (d != null) extra = `${fromDir(d)} · ${r1(val * 3.6, 0)} km/h`; }
     const cat = CATS[v.key] ? catOf(v.key, shown(val, v.decimals > 0 ? 1 : 0)) : null;
     return { k, val, z, extra, cat, v };
   }
@@ -607,13 +659,13 @@
     if (!info) { box.hidden = true; probeAt = null; return; }
     const [m, d] = munId ? [M.mun.municipios.find((x) => x.id === munId), 0] : nearestMun(lat, lng);
     const { v, val, z, extra, cat } = info;
-    box.innerHTML = `<button type="button" class="probe__x" aria-label="Cerrar">×</button>
-      <span class="probe__k">${esc(v.name)}</span>
+    box.innerHTML = `<button type="button" class="probe__x" aria-label="${L("Cerrar", "Close")}">×</button>
+      <span class="probe__k">${esc(T(v.name))}</span>
       <b class="probe__v">${r1(val, v.decimals)}<small>${esc(v.unit)}</small></b>
       ${extra ? `<span class="probe__e">${extra}</span>` : ""}
       ${cat ? `<span class="probe__c" style="--c:${cat[2]}">${cat[1]}</span>` : ""}
-      <span class="probe__m">${lat.toFixed(3).replace(".", ",")}° N · ${Math.abs(lng).toFixed(3).replace(".", ",")}° O${z != null ? ` · ${Math.round(z)} m` : ""}</span>
-      ${m ? `<button type="button" class="probe__go" data-id="${m.id}">${d > 0.5 ? `Cerca de <b>${esc(m.name)}</b> (${r1(d, 0)} km)` : `<b>${esc(m.name)}</b>`} · ver detalle</button>` : ""}`;
+      <span class="probe__m">${NS(lat, lng)}${z != null ? ` · ${Math.round(z)} m` : ""}</span>
+      ${m ? `<button type="button" class="probe__go" data-id="${m.id}">${d > 0.5 ? `${L("Cerca de", "Near")} <b>${esc(m.name)}</b> (${r1(d, 0)} km)` : `<b>${esc(m.name)}</b>`} · ${L("ver detalle", "see details")}</button>` : ""}`;
     box.hidden = false;
     probeAt = { lng, lat };
     placeProbe();
@@ -654,21 +706,21 @@
         if (p.h === 0) html += `<span class="tick tick--day${left > 80 ? " tick--end" : ""}" style="left:${left}%">${dayName(p.date)}</span>`;
         else if (p.h % 6 === 0) html += `<span class="tick" style="left:${left}%"></span>`;
       });
-      html += `<span class="tick tick--now" style="left:${(M.nowStep / (n - 1)) * 100}%"><em>Ahora</em></span>`;
+      html += `<span class="tick tick--now" style="left:${(M.nowStep / (n - 1)) * 100}%"><em>${L("Ahora", "Now")}</em></span>`;
     }
     box.innerHTML = html;
   }
   function updateTimeLabel() {
     const v = currentVar(), out = $("#mxTimeLabel"), rel = $("#mxTimeRel"), slider = $("#mxTime");
-    if (v.kind === "static") { out.textContent = "Relieve (fijo)"; rel.textContent = ""; return; }
+    if (v.kind === "static") { out.textContent = L("Relieve (fijo)", "Terrain (fixed)"); rel.textContent = ""; return; }
     if (v.kind === "daily") {
       const d = v.days[M.dayStep()];
-      out.textContent = `${dayName(d)} · mediodía`; rel.textContent = relDay(d, todayReal());
+      out.textContent = `${dayName(d)} · ${L("mediodía", "noon")}`; rel.textContent = relDay(d, todayReal());
     } else {
       const t = M.meta.times[M.step];
       out.textContent = tLabel(t);
       const dh = M.step - M.nowStep;
-      rel.textContent = dh === 0 ? "ahora" : dh > 0 ? `en ${dh} h` : `hace ${-dh} h`;
+      rel.textContent = dh === 0 ? L("ahora", "now") : dh > 0 ? L(`en ${dh} h`, `in ${dh} h`) : L(`hace ${-dh} h`, `${-dh} h ago`);
     }
     slider.setAttribute("aria-valuetext", `${out.textContent} (${rel.textContent})`);
   }
@@ -679,13 +731,13 @@
     const dec = v.decimals && hi - lo < 10 ? 1 : 0;
     const ticks = [0, .5, 1].map((t) => `<span>${r1(lo + t * (hi - lo), dec)}</span>`).join("");
     const bar = `<div class="lg__bar" style="background:linear-gradient(90deg,${cols.join(",")})"></div><div class="lg__ticks">${ticks}</div>`;
-    $("#mxLegend").innerHTML = `<div class="lg__t">${esc(SHORT[v.key] || v.name)}${v.unit ? ` <small>${esc(v.unit)}</small>` : ""}</div>${bar}`;
+    $("#mxLegend").innerHTML = `<div class="lg__t">${esc(T(SHORT[v.key] || v.name))}${v.unit ? ` <small>${esc(v.unit)}</small>` : ""}</div>${bar}`;
     let cats = "";
     if (CATS[v.key]) {
       cats = `<ul class="mx-cats">${CATS[v.key].map((c, i) => {
         const from = i === 0 ? null : CATS[v.key][i - 1][0];
         const rng = from == null ? `< ${c[0]}` : c[0] === Infinity ? `≥ ${from}` : `${from}–${c[0]}`;
-        return `<li><i style="background:${c[2]}"></i>${c[1]} <em>${rng}</em></li>`;
+        return `<li><i style="background:${c[2]}"></i>${T(c[1])} <em>${rng}</em></li>`;
       }).join("")}</ul>`;
     }
     $("#pVarLegend").innerHTML = `${bar}${cats}`;
@@ -728,18 +780,23 @@
     slider.disabled = v.steps <= 1;
     $("#mxPlay").disabled = v.steps <= 1;
     document.querySelectorAll("#varRail button").forEach((b) => { const on = b.dataset.key === key; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on); });
-    $("#pVarName").textContent = v.name + (v.unit ? ` (${v.unit})` : "");
-    $("#mxExplain p").textContent = M.summaries[key] || "";
-    $("#mxHowBody").innerHTML = `<p>${METHOD[key] || ""}</p>`;
+    renderVarText();
     renderLegend(); renderTicks();
     await ensureField(key);
     draw();
   }
 
+  function renderVarText() {
+    const v = currentVar(), key = M.varKey;
+    $("#pVarName").textContent = T(v.name) + (v.unit ? ` (${v.unit})` : "");
+    $("#mxExplain p").textContent = (EN() && M.summariesEn ? M.summariesEn[key] : M.summaries[key]) || "";
+    $("#mxHowBody").innerHTML = `<p>${method(key)}</p>`;
+  }
+
   function stopPlay() {
     clearInterval(M.timer); M.timer = null;
     $("#mxPlay").innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>`;
-    $("#mxPlay").setAttribute("aria-label", "Reproducir");
+    $("#mxPlay").setAttribute("aria-label", L("Reproducir", "Play"));
   }
   function setSlider(val) {
     const v = currentVar();
@@ -755,16 +812,19 @@
   function togglePlay() {
     if (M.timer) { stopPlay(); return; }
     $("#mxPlay").innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>`;
-    $("#mxPlay").setAttribute("aria-label", "Pausar");
+    $("#mxPlay").setAttribute("aria-label", L("Pausar", "Pause"));
     M.timer = setInterval(() => {
       const s = $("#mxTime"), next = (Number(s.value) + 1) % (Number(s.max) + 1);
       s.value = next; setSlider(next);
     }, currentVar().kind === "daily" ? 1400 : 700);
   }
 
+  function railHTML() {
+    $("#varRail").innerHTML = GROUPS.map(([g, keys]) => `<p class="rail__g">${T(g)}</p>` + keys.filter((k) => M.vars[k]).map((k) =>
+      `<button type="button" data-key="${k}" aria-pressed="${k === M.varKey}" class="${k === M.varKey ? "is-active" : ""}" title="${esc(T(M.vars[k].name))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ""}</svg><span>${T(SHORT[k])}</span></button>`).join("")).join("");
+  }
   function buildRail() {
-    $("#varRail").innerHTML = GROUPS.map(([g, keys]) => `<p class="rail__g">${g}</p>` + keys.filter((k) => M.vars[k]).map((k) =>
-      `<button type="button" data-key="${k}" aria-pressed="false" title="${esc(M.vars[k].name)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ""}</svg><span>${SHORT[k]}</span></button>`).join("")).join("");
+    railHTML();
     $("#varRail").addEventListener("click", (e) => { const b = e.target.closest("button[data-key]"); if (b) selectVar(b.dataset.key); });
     $("#mxTime").addEventListener("input", (e) => { stopPlay(); setSlider(+e.target.value); });
     $("#mxPlay").addEventListener("click", togglePlay);
@@ -784,28 +844,29 @@
   function renderPanel() {
     const D = M.mun, m = D.municipios.find((x) => x.id === M.panelMun) || D.municipios[0];
     const i = munTimeIndex(m), S = m.series, t = D.times[i];
-    $("#pMunMeta").textContent = `${m.elevation} m · ${m.lat.toFixed(3).replace(".", ",")}° N, ${Math.abs(m.lon).toFixed(3).replace(".", ",")}° O`;
+    $("#pMunMeta").textContent = `${m.elevation} m · ${NS(m.lat, m.lon).replace(" · ", ", ")}`;
     const dir = S.wind_dir[i];
     $("#pMunNow").innerHTML = `
       <div class="pnow__big"><span class="pnow__t">${r1(S.temp[i], 1)}<sup>°C</sup></span>
         <span class="pnow__when">${tLabel(t)}</span></div>
       <dl class="pnow__grid">
-        <div><dt>Sensación</dt><dd>${chip("heat_index", S.heat_index[i], 0, "°")}</dd></div>
-        <div><dt>Humedad</dt><dd>${r1(S.rh[i], 0)} %</dd></div>
-        <div><dt>Viento</dt><dd><i class="arr" style="--r:${(dir + 180) % 360}deg" aria-hidden="true"></i>${r1(S.wind[i] * 3.6, 0)} km/h <small>${dirShort(dir)}</small></dd></div>
-        <div><dt>Ráfagas</dt><dd>${r1(S.gusts[i] * 3.6, 0)} km/h</dd></div>
-        <div><dt>Lluvia</dt><dd>${r1(S.precip[i], 1)} mm</dd></div>
-        <div><dt>Índice UV</dt><dd>${chip("uv", S.uv[i], 0)}</dd></div>
+        <div><dt>${L("Sensación", "Feels like")}</dt><dd>${chip("heat_index", S.heat_index[i], 0, "°")}</dd></div>
+        <div><dt>${L("Humedad", "Humidity")}</dt><dd>${r1(S.rh[i], 0)} %</dd></div>
+        <div><dt>${L("Viento", "Wind")}</dt><dd><i class="arr" style="--r:${(dir + 180) % 360}deg" aria-hidden="true"></i>${r1(S.wind[i] * 3.6, 0)} km/h <small>${dirShort(dir)}</small></dd></div>
+        <div><dt>${L("Ráfagas", "Gusts")}</dt><dd>${r1(S.gusts[i] * 3.6, 0)} km/h</dd></div>
+        <div><dt>${L("Lluvia", "Rain")}</dt><dd>${r1(S.precip[i], 1)} mm</dd></div>
+        <div><dt>${L("Índice UV", "UV index")}</dt><dd>${chip("uv", S.uv[i], 0)}</dd></div>
       </dl>`;
     renderSpark(m, i);
     const today = todayReal();
     const al = M.alerts.filter((a) => a.day === today && a.municipios.some((h) => h.id === m.id));
-    const LV = { 1: "Aviso", 2: "Alerta", 3: "Peligro" };
+    const LV = { 1: L("Aviso", "Advisory"), 2: L("Alerta", "Warning"), 3: L("Peligro", "Danger") };
+    const h0 = L("Alertas de hoy", "Today's alerts");
     $("#pMunAlerts").innerHTML = al.length
-      ? `<p class="pmun__h">Alertas de hoy</p><ul>${al.map((a) => { const h = a.municipios.find((x) => x.id === m.id);
-          return `<li class="lv${a.level}"><span>${LV[a.level]}</span>${esc(a.title)} <em>${r1(h.value, ["mm", "km/h"].includes(a.unit) || ["uv", "humidex"].includes(a.key) ? 0 : 1)} ${esc(a.unit)}${h.hours ? ` · ${esc(h.hours)}` : ""}</em></li>`; }).join("")}</ul>`
-      : `<p class="pmun__h">Alertas de hoy</p><p class="muted small">Sin alertas para ${esc(m.name)} hoy.</p>`;
-    $("#pMunGo").textContent = `Pronóstico completo de ${m.name}`;
+      ? `<p class="pmun__h">${h0}</p><ul>${al.map((a) => { const h = a.municipios.find((x) => x.id === m.id);
+          return `<li class="lv${a.level}"><span>${LV[a.level]}</span>${esc(alertTitle(a))} <em>${r1(h.value, ["mm", "km/h"].includes(a.unit) || ["uv", "humidex"].includes(a.key) ? 0 : 1)} ${esc(a.unit)}${h.hours ? ` · ${esc(hoursOf(h))}` : ""}</em></li>`; }).join("")}</ul>`
+      : `<p class="pmun__h">${h0}</p><p class="muted small">${L(`Sin alertas para ${esc(m.name)} hoy.`, `No alerts for ${esc(m.name)} today.`)}</p>`;
+    $("#pMunGo").textContent = L(`Pronóstico completo de ${m.name}`, `Full forecast for ${m.name}`);
   }
 
   // Mini gráfica de 48 h (temperatura, sensación y lluvia) en SVG
@@ -823,8 +884,9 @@
     const days = T.map((t, i) => (parseT(t).h === 0 ? `<line x1="${X(i)}" x2="${X(i)}" y1="${padT - 6}" y2="${H - padB}"/><text x="${X(i) > W - 56 ? X(i) - 3 : X(i) + 3}" y="${H - 5}" text-anchor="${X(i) > W - 56 ? "end" : "start"}">${dayName(parseT(t).date)}</text>` : "")).join("");
     const sel = T.indexOf(D.times[iSel]);
     const iMax = tv.indexOf(Math.max(...tv.filter((x) => x != null))), iMin = tv.indexOf(Math.min(...tv.filter((x) => x != null)));
-    $("#pMunSpark").innerHTML = `<p class="pmun__h">Próximas 48 horas <span><i class="k k--t"></i>Temperatura <i class="k k--h"></i>Sensación <i class="k k--p"></i>Lluvia</span></p>
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperatura entre ${r1(Math.min(...tv.filter((x) => x != null)), 0)} y ${r1(Math.max(...tv.filter((x) => x != null)), 0)} °C en las próximas 48 horas">
+    const tlo = r1(Math.min(...tv.filter((x) => x != null)), 0), thi = r1(Math.max(...tv.filter((x) => x != null)), 0);
+    $("#pMunSpark").innerHTML = `<p class="pmun__h">${L("Próximas 48 horas", "Next 48 hours")} <span><i class="k k--t"></i>${L("Temperatura", "Temperature")} <i class="k k--h"></i>${L("Sensación", "Feels like")} <i class="k k--p"></i>${L("Lluvia", "Rain")}</span></p>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L(`Temperatura entre ${tlo} y ${thi} °C en las próximas 48 horas`, `Temperature between ${tlo} and ${thi} °C over the next 48 hours`)}">
         <g class="sp__days">${days}</g><g class="sp__rain">${bars}</g>
         <path class="sp__h" d="${line(hv)}"/><path class="sp__t" d="${line(tv)}"/>
         <text class="sp__lab" x="${Math.min(X(iMax), W - 24)}" y="${Y(tv[iMax]) - 4}">${r1(tv[iMax], 0)}°</text>
@@ -839,7 +901,7 @@
     s.classList.remove("is-peek", "is-half", "is-full");
     s.classList.add(`is-${state}`);
     $("#sheetHandle").setAttribute("aria-expanded", state !== "peek");
-    $("#sheetHandle").setAttribute("aria-label", state === "peek" ? "Expandir panel" : "Contraer panel");
+    $("#sheetHandle").setAttribute("aria-label", state === "peek" ? L("Expandir panel", "Expand panel") : L("Contraer panel", "Collapse panel"));
   }
   function setupSheet() {
     const s = $("#sheet"), h = $("#sheetHandle");
@@ -879,11 +941,11 @@
       if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition((pos) => {
         const { latitude: lat, longitude: lon } = pos.coords;
-        if (cellAt(lat, lon) < 0) { $("#runInfo").textContent = "Su ubicación está fuera de La Guajira; el mapa muestra solo el departamento."; return; }
+        if (cellAt(lat, lon) < 0) { $("#runInfo").textContent = L("Su ubicación está fuera de La Guajira; el mapa muestra solo el departamento.", "Your location is outside La Guajira; the map only covers the department."); return; }
         map.flyTo(lon, lat, 9.5);
         const [m] = nearestMun(lat, lon); if (m) setPanelMun(m.id);
         setTimeout(() => openProbeAt(lon, lat), 900);
-      }, () => { $("#runInfo").textContent = "No fue posible obtener su ubicación."; }, { timeout: 8000 });
+      }, () => { $("#runInfo").textContent = L("No fue posible obtener su ubicación.", "Your location could not be obtained."); }, { timeout: 8000 });
     });
   }
 
@@ -963,7 +1025,7 @@
       if (o.idx == null || o.idx < 0) return;
       const x = chart.scales.x.getPixelForValue(o.idx), { top, bottom } = chart.chartArea, c = chart.ctx;
       c.save(); c.strokeStyle = cssv("--salina"); c.setLineDash([4, 4]); c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke();
-      c.fillStyle = cssv("--salina"); c.font = `600 11px ${cssv("--mono")}`; c.fillText("AHORA", x + 5, top + 11); c.restore();
+      c.fillStyle = cssv("--salina"); c.font = `600 11px ${cssv("--mono")}`; c.fillText(L("AHORA", "NOW"), x + 5, top + 11); c.restore();
     },
   };
   function mkChart(id, cfg) {
@@ -981,44 +1043,49 @@
     const sand = cssv("--sand"), sea = cssv("--sea"), coral = cssv("--coral");
 
     mkChart("munTemp", { type: "line", data: { labels, datasets: [
-      { label: "Temperatura", data: S.temp, borderColor: sand, backgroundColor: "rgba(224,178,106,.12)", fill: true, tension: .35, pointRadius: 0, borderWidth: 2 },
-      { label: "Índice de calor", data: S.heat_index, borderColor: coral, borderDash: [5, 4], tension: .35, pointRadius: 0, borderWidth: 1.6 },
+      { label: L("Temperatura", "Temperature"), data: S.temp, borderColor: sand, backgroundColor: "rgba(224,178,106,.12)", fill: true, tension: .35, pointRadius: 0, borderWidth: 2 },
+      { label: L("Índice de calor", "Heat index"), data: S.heat_index, borderColor: coral, borderDash: [5, 4], tension: .35, pointRadius: 0, borderWidth: 1.6 },
     ] }, options: { ...baseOpts(nowRel, "°C", { plugins: { tooltip: tipTitle } }) } });
 
     mkChart("munRh", { type: "line", data: { labels, datasets: [
-      { label: "Humedad relativa", data: S.rh, borderColor: sea, backgroundColor: "rgba(79,183,207,.14)", fill: true, tension: .35, pointRadius: 0, borderWidth: 2 },
+      { label: L("Humedad relativa", "Relative humidity"), data: S.rh, borderColor: sea, backgroundColor: "rgba(79,183,207,.14)", fill: true, tension: .35, pointRadius: 0, borderWidth: 2 },
     ] }, options: baseOpts(nowRel, "%", { y: { min: 0, max: 100 }, plugins: { tooltip: tipTitle } }) });
 
     let acc = 0; const accum = S.precip.map((p, i) => (i < nowRel ? null : (acc += p)));
     mkChart("munRain", { data: { labels, datasets: [
-      { type: "bar", label: "Lluvia por hora", data: S.precip, backgroundColor: "rgba(79,183,207,.75)", borderRadius: 3, yAxisID: "y" },
-      { type: "line", label: "Acumulado desde ahora", data: accum, borderColor: "#b99cf0", pointRadius: 0, borderWidth: 1.6, tension: .2, yAxisID: "y1" },
+      { type: "bar", label: L("Lluvia por hora", "Hourly rain"), data: S.precip, backgroundColor: "rgba(79,183,207,.75)", borderRadius: 3, yAxisID: "y" },
+      { type: "line", label: L("Acumulado desde ahora", "Accumulated from now"), data: accum, borderColor: cssv("--violet") || "#b99cf0", pointRadius: 0, borderWidth: 1.6, tension: .2, yAxisID: "y1" },
     ] }, options: baseOpts(nowRel, "mm/h", { y: { beginAtZero: true, suggestedMax: 2 }, plugins: { tooltip: tipTitle },
       scales: { y1: { position: "right", beginAtZero: true, suggestedMax: 5, title: { display: true, text: "mm" }, grid: { display: false } } } }) });
 
     mkChart("munWind", { type: "line", data: { labels, datasets: [
-      { label: "Velocidad", data: S.wind, borderColor: sea, backgroundColor: sea, tension: .3, borderWidth: 2,
+      { label: L("Velocidad", "Speed"), data: S.wind, borderColor: sea, backgroundColor: sea, tension: .3, borderWidth: 2,
         pointStyle: "triangle", pointRotation: (c) => ((S.wind_dir[c.dataIndex] ?? 0) + 180) % 360,
         pointRadius: (c) => (c.dataIndex % 3 === 0 ? 5 : 0) },
-      { label: "Ráfagas", data: S.gusts, borderColor: sand, borderDash: [5, 4], pointRadius: 0, borderWidth: 1.4, tension: .3 },
+      { label: L("Ráfagas", "Gusts"), data: S.gusts, borderColor: sand, borderDash: [5, 4], pointRadius: 0, borderWidth: 1.4, tension: .3 },
     ] }, options: baseOpts(nowRel, "m/s", { y: { beginAtZero: true }, plugins: { tooltip: { callbacks: { ...tipTitle.callbacks,
-      afterBody: (it) => `Dirección: del ${dirLong(S.wind_dir[it[0].dataIndex])}` } } } }) });
+      afterBody: (it) => `${L("Dirección", "Direction")}: ${fromDir(S.wind_dir[it[0].dataIndex])}` } } } }) });
 
     const fT = fut(S.temp), fH = fut(S.heat_index), fR = fut(S.rh), fP = fut(S.precip), fW = fut(S.wind), fG = fut(S.gusts), fD = fut(S.wind_dir);
     const iMax = fT.indexOf(Math.max(...fT)), iMin = fT.indexOf(Math.min(...fT)), iH = fH.indexOf(Math.max(...fH));
-    const when = (i) => { const p = parseT(futT[i]); return `${relDay(p.date, today)} a las ${hourTxt(p.h)}`; };
-    $("#noteTemp").textContent = `Máxima de ${r1(fT[iMax], 0)} °C ${when(iMax)} y mínima de ${r1(fT[iMin], 0)} °C ${when(iMin)}. La sensación térmica llegará a ${r1(fH[iH], 0)} °C (${catOf("heat_index", fH[iH])[1].toLowerCase()}).`;
+    const when = (i) => { const p = parseT(futT[i]); return L(`${relDay(p.date, today)} a las ${hourTxt(p.h)}`, `${relDay(p.date, today)} at ${hourTxt(p.h)}`); };
+    $("#noteTemp").textContent = L(`Máxima de ${r1(fT[iMax], 0)} °C ${when(iMax)} y mínima de ${r1(fT[iMin], 0)} °C ${when(iMin)}. La sensación térmica llegará a ${r1(fH[iH], 0)} °C (${catOf("heat_index", fH[iH])[1].toLowerCase()}).`,
+      `High of ${r1(fT[iMax], 0)} °C ${when(iMax)} and low of ${r1(fT[iMin], 0)} °C ${when(iMin)}. The heat index will reach ${r1(fH[iH], 0)} °C (${catOf("heat_index", fH[iH])[1].toLowerCase()}).`);
     const iRl = fR.indexOf(Math.min(...fR)), iRh = fR.indexOf(Math.max(...fR));
-    $("#noteRh").textContent = `La humedad bajará hasta ${r1(fR[iRl], 0)} % ${when(iRl)} y subirá a ${r1(fR[iRh], 0)} % ${when(iRh)}. Humedad alta con calor aumenta la sensación de bochorno.`;
+    $("#noteRh").textContent = L(`La humedad bajará hasta ${r1(fR[iRl], 0)} % ${when(iRl)} y subirá a ${r1(fR[iRh], 0)} % ${when(iRh)}. Humedad alta con calor aumenta la sensación de bochorno.`,
+      `Humidity will drop to ${r1(fR[iRl], 0)} % ${when(iRl)} and rise to ${r1(fR[iRh], 0)} % ${when(iRh)}. High humidity combined with heat makes it feel muggier.`);
     const tot = fP.reduce((a, b) => a + b, 0), iP = fP.indexOf(Math.max(...fP));
-    $("#noteRain").textContent = tot < 0.5 ? "No se espera lluvia significativa en los próximos días (menos de 0,5 mm en total)."
-      : `Se esperan ${r1(tot, 1)} mm en total. La hora más lluviosa será ${when(iP)}, con ${r1(fP[iP], 1)} mm.`;
+    $("#noteRain").textContent = tot < 0.5 ? L("No se espera lluvia significativa en los próximos días (menos de 0,5 mm en total).", "No significant rain is expected in the coming days (less than 0.5 mm in total).")
+      : L(`Se esperan ${r1(tot, 1)} mm en total. La hora más lluviosa será ${when(iP)}, con ${r1(fP[iP], 1)} mm.`, `${r1(tot, 1)} mm expected in total. The wettest hour will be ${when(iP)}, with ${r1(fP[iP], 1)} mm.`);
     const iW = fW.indexOf(Math.max(...fW));
     const md = Math.atan2(fD.reduce((a, d) => a + Math.sin(d * Math.PI / 180), 0), fD.reduce((a, d) => a + Math.cos(d * Math.PI / 180), 0)) * 180 / Math.PI;
-    $("#noteWind").textContent = `Viento predominante del ${dirLong((md + 360) % 360)}. Máximo de ${r1(fW[iW], 1)} m/s (${r1(fW[iW] * 3.6, 0)} km/h) ${when(iW)}, con ráfagas de hasta ${r1(Math.max(...fG), 1)} m/s.`;
+    $("#noteWind").textContent = L(`Viento predominante del ${dirLong((md + 360) % 360)}. Máximo de ${r1(fW[iW], 1)} m/s (${r1(fW[iW] * 3.6, 0)} km/h) ${when(iW)}, con ráfagas de hasta ${r1(Math.max(...fG), 1)} m/s.`,
+      `Prevailing wind from the ${dirLong((md + 360) % 360)}. Peak of ${r1(fW[iW], 1)} m/s (${r1(fW[iW] * 3.6, 0)} km/h) ${when(iW)}, with gusts up to ${r1(Math.max(...fG), 1)} m/s.`);
     document.querySelectorAll(".chart-note").forEach((el) => (el.textContent = el.textContent.replace(/m\.\./g, "m.")));
-    $("#munSummary p").textContent = (m.summary || "").replace(/(\d)\.(\d)/g, "$1,$2");
-    $("#munSource").textContent = `Punto de pronóstico: cabecera de ${m.name} (${m.lat.toFixed(3)}°, ${m.lon.toFixed(3)}°, ${m.elevation} m). Modelo GISA a 1 km (${M.meta.model || "media multimodelo"}), corrida del ${M.mun.generated.replace("T", " a las ").slice(0, 22)}.`;
+    $("#munSummary p").textContent = EN() ? (m.summary_en || m.summary || "") : (m.summary || "").replace(/(\d)\.(\d)/g, "$1,$2");
+    const runTxt = new Date(M.mun.generated).toLocaleString(GI.loc, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+    $("#munSource").textContent = L(`Punto de pronóstico: cabecera de ${m.name} (${m.lat.toFixed(3)}°, ${m.lon.toFixed(3)}°, ${m.elevation} m). Modelo GISA a 1 km (${M.meta.model || "media multimodelo"}), corrida del ${runTxt}.`,
+      `Forecast point: ${m.name} town centre (${m.lat.toFixed(3)}°, ${m.lon.toFixed(3)}°, ${m.elevation} m). GISA 1 km model (multi-model mean of ECMWF, ICON, ARPEGE and GEM), run of ${runTxt}.`);
 
     const days = [...new Set(futT.map((t) => t.slice(0, 10)))].slice(0, 3);
     $("#munDays").innerHTML = days.map((d) => {
@@ -1028,12 +1095,12 @@
       const hi = Math.max(...pick(fH)), uv = Math.max(...pick(fut(S.uv)));
       const fwi = m.fwi[d]?.fwi;
       return `<article class="mday">
-        <h4>${relDay(d, today).replace(/^\w/, (c) => c.toUpperCase())}<small>${dayName(d)}</small></h4>
+        <h4>${cap(relDay(d, today))}<small>${dayName(d)}</small></h4>
         <div class="mday__t"><b>${r1(tmax, 0)}°</b><span>${r1(tmin, 0)}°</span></div>
         <dl>
-          <div><dt>Lluvia</dt><dd>${r1(rain, 1)} mm</dd></div>
-          <div><dt>Sensación</dt><dd>${chip("heat_index", hi, 0, "°")}</dd></div>
-          <div><dt>UV máx.</dt><dd>${chip("uv", uv, 0)}</dd></div>
+          <div><dt>${L("Lluvia", "Rain")}</dt><dd>${r1(rain, 1)} mm</dd></div>
+          <div><dt>${L("Sensación", "Feels like")}</dt><dd>${chip("heat_index", hi, 0, "°")}</dd></div>
+          <div><dt>${L("UV máx.", "Max UV")}</dt><dd>${chip("uv", uv, 0)}</dd></div>
           <div><dt>FWI</dt><dd>${fwi != null ? chip("fwi", fwi, 0) : "--"}</dd></div>
         </dl></article>`;
     }).join("");
@@ -1059,26 +1126,29 @@
   /* =========================================================
      3. ALERTAS E ÍNDICES
      ========================================================= */
-  const LEVEL = { 1: ["Aviso", "lvl-1"], 2: ["Alerta", "lvl-2"], 3: ["Peligro", "lvl-3"] };
+  const LEVEL = () => ({ 1: [L("Aviso", "Advisory"), "lvl-1"], 2: [L("Alerta", "Warning"), "lvl-2"], 3: [L("Peligro", "Danger"), "lvl-3"] });
+  const alertTitle = (a) => (EN() ? a.title_en || T(a.title) : a.title);
+  const alertAdvice = (a) => (EN() ? a.advice_en || T(a.advice) : a.advice);
+  const hoursOf = (h) => (EN() ? h.hours_en || (h.hours || "").replace(/(\d+):00 a\. m\./g, "$1:00 AM").replace(/(\d+):00 p\. m\./g, "$1:00 PM").replace(" a ", " to ") : h.hours);
   function renderAlerts() {
     const box = $("#alertList");
-    if (!M.alerts.length) { box.innerHTML = `<div class="alert alert--none"><b>Sin alertas</b><p>No se esperan condiciones peligrosas hoy ni en los próximos dos días.</p></div>`; return; }
+    if (!M.alerts.length) { box.innerHTML = `<div class="alert alert--none"><b>${L("Sin alertas", "No alerts")}</b><p>${L("No se esperan condiciones peligrosas hoy ni en los próximos dos días.", "No hazardous conditions are expected today or in the next two days.")}</p></div>`; return; }
     // agrupadas por día, como un tablero de turno
     const today = todayReal();
     const days = [...new Set(M.alerts.map((a) => a.day))].filter((d) => d >= today);
-    if (!days.length) { box.innerHTML = `<div class="alert alert--none"><b>Sin alertas vigentes</b><p>La última corrida no prevé condiciones peligrosas para hoy ni los próximos días.</p></div>`; return; }
+    if (!days.length) { box.innerHTML = `<div class="alert alert--none"><b>${L("Sin alertas vigentes", "No active alerts")}</b><p>${L("La última corrida no prevé condiciones peligrosas para hoy ni los próximos días.", "The latest run does not foresee hazardous conditions for today or the coming days.")}</p></div>`; return; }
     box.innerHTML = days.map((d) => {
       const list = M.alerts.filter((a) => a.day === d);
-      return `<div class="alert-day"><h3 class="alert-day__h">${relDay(d, today).replace(/^\w/, (c) => c.toUpperCase())} <span>${dayName(d)}</span></h3>
+      return `<div class="alert-day"><h3 class="alert-day__h">${cap(relDay(d, today))} <span>${dayName(d)}</span></h3>
         ${list.map((a) => {
-          const [lvl, cls] = LEVEL[a.level];
+          const [lvl, cls] = LEVEL()[a.level];
           const dec = ["mm", "km/h"].includes(a.unit) || ["uv", "humidex"].includes(a.key) ? 0 : 1;
-          const muni = a.municipios.slice(0, 8).map((h) => `<li><b>${esc(h.name)}</b> ${r1(h.value, dec)} ${esc(a.unit)}${h.hours ? ` <small>${esc(h.hours)}</small>` : ""}</li>`).join("");
-          const more = a.municipios.length > 8 ? `<li class="muted">y ${a.municipios.length - 8} más</li>` : "";
+          const muni = a.municipios.slice(0, 8).map((h) => `<li><b>${esc(h.name)}</b> ${r1(h.value, dec)} ${esc(a.unit)}${h.hours ? ` <small>${esc(hoursOf(h))}</small>` : ""}</li>`).join("");
+          const more = a.municipios.length > 8 ? `<li class="muted">${L(`y ${a.municipios.length - 8} más`, `and ${a.municipios.length - 8} more`)}</li>` : "";
           return `<article class="alert ${cls}">
-            <header><span class="alert__lvl">${lvl}</span><h4>${esc(a.title)}</h4></header>
+            <header><span class="alert__lvl">${lvl}</span><h4>${esc(alertTitle(a))}</h4></header>
             <ul class="alert__mun">${muni}${more}</ul>
-            <p class="alert__advice">${esc(a.advice)}</p></article>`;
+            <p class="alert__advice">${esc(alertAdvice(a))}</p></article>`;
         }).join("")}</div>`;
     }).join("");
   }
@@ -1096,17 +1166,18 @@
       `<tr><th>${esc(m.name)}</th>${hrs.map((i) => { const v = m.series.heat_index[i]; const c = catOf("heat_index", Math.round(v)); return `<td style="background:${c[2]};color:${textOn(c[2])}" title="${esc(m.name)}, ${hourTxt(parseT(D.times[i]).h)}: ${r1(v, 1)} °C (${c[1]})">${Math.round(v)}</td>`; }).join("")}</tr>`).join("");
     const all = D.municipios.flatMap((m) => hrs.map((i) => [m.series.heat_index[i], m.name, parseT(D.times[i]).h]));
     const top = all.sort((a, b) => b[0] - a[0])[0];
-    return `<h3>Índice de calor hora por hora · ${dayName(tom)}</h3>
-      <p class="ai-inline"><span class="ai-note__tag">Explicación automática</span> Mañana la sensación térmica más alta será de ${r1(top[0], 0)} °C en ${esc(top[1])} hacia las ${hourTxt(top[2])} (${catOf("heat_index", top[0])[1].toLowerCase()}). Las horas de más riesgo van de las 10 de la mañana a las 4 de la tarde.</p>
-      <div class="table-wrap"><table class="heat"><thead><tr><th>Municipio</th>${hrs.map((i) => `<th>${hourTxt(parseT(D.times[i]).h).replace(":00", "")}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    const cl = catOf("heat_index", top[0])[1].toLowerCase();
+    return `<h3>${L("Índice de calor hora por hora", "Hourly heat index")} · ${dayName(tom)}</h3>
+      <p class="ai-inline"><span class="ai-note__tag">${L("Explicación automática", "Automatic explanation")}</span> ${L(`Mañana la sensación térmica más alta será de ${r1(top[0], 0)} °C en ${esc(top[1])} hacia las ${hourTxt(top[2])} (${cl}). Las horas de más riesgo van de las 10 de la mañana a las 4 de la tarde.`, `Tomorrow the highest heat index will be ${r1(top[0], 0)} °C in ${esc(top[1])} around ${hourTxt(top[2])} (${cl}). The riskiest hours run from 10 a.m. to 4 p.m.`)}</p>
+      <div class="table-wrap"><table class="heat"><thead><tr><th>${L("Municipio", "Municipality")}</th>${hrs.map((i) => `<th>${hourTxt(parseT(D.times[i]).h).replace(":00", "")}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
       ${catLegend("heat_index")}
-      <details class="howto"><summary>¿Cómo se calcula?</summary><p>${METHOD.heat_index}</p></details>`;
+      <details class="howto"><summary>${L("¿Cómo se calcula?", "How is it calculated?")}</summary><p>${method("heat_index")}</p></details>`;
   }
   function uvAdvice(uv) {
     const u = Math.round(uv);
-    if (u <= 2) return "Índice bajo (0–2): no se necesita protección; puede estar al aire libre sin riesgo.";
-    if (u <= 7) return "Índice moderado o alto (3–7): se necesita protección. Busque sombra al mediodía y use camisa, sombrero y protector solar.";
-    return "Índice muy alto o extremo (8 o más): se necesita protección extra. Evite salir entre las 10 a. m. y las 3 p. m., busque sombra y use camisa, sombrero, gafas y protector solar FPS 30 o más.";
+    if (u <= 2) return L("Índice bajo (0–2): no se necesita protección; puede estar al aire libre sin riesgo.", "Low index (0–2): no protection needed; you can stay outdoors safely.");
+    if (u <= 7) return L("Índice moderado o alto (3–7): se necesita protección. Busque sombra al mediodía y use camisa, sombrero y protector solar.", "Moderate or high index (3–7): protection needed. Seek shade around midday and wear a shirt, hat and sunscreen.");
+    return L("Índice muy alto o extremo (8 o más): se necesita protección extra. Evite salir entre las 10 a. m. y las 3 p. m., busque sombra y use camisa, sombrero, gafas y protector solar FPS 30 o más.", "Very high or extreme index (8 or more): extra protection needed. Avoid being outside between 10 a.m. and 3 p.m., seek shade and wear a shirt, hat, sunglasses and SPF 30+ sunscreen.");
   }
   function panelUV() {
     const D = M.mun, { tom, idx } = tomorrowIdx(D);
@@ -1117,12 +1188,13 @@
       return `<tr><th>${esc(m.name)}</th><td>${chip("uv", uv, 0)}</td><td>${hourTxt(h)}</td>${mins.map((t) => `<td class="num">${t >= 240 ? "+240" : t} min</td>`).join("")}</tr>`;
     }).join("");
     const maxUV = Math.max(...D.municipios.flatMap((m) => idx.map((i) => m.series.uv[i])));
-    return `<h3>Índice UV y tiempo máximo de exposición al sol · ${dayName(tom)}</h3>
-      <p class="ai-inline"><span class="ai-note__tag">Explicación automática</span> Mañana el índice UV llegará a ${r1(maxUV, 0)} (${catOf("uv", maxUV)[1].toLowerCase()}). La tabla muestra cuántos minutos puede estar al sol, sin protección, cada tipo de piel antes de quemarse, a la hora de mayor radiación.</p>
-      <p class="ai-inline"><span class="ai-note__tag">Recomendación OMS</span> ${uvAdvice(maxUV)}</p>
-      <div class="table-wrap"><table class="ixt"><thead><tr><th>Municipio</th><th>UV máx.</th><th>Hora</th><th>Piel I<br><small>muy clara</small></th><th>II<br><small>clara</small></th><th>III<br><small>morena clara</small></th><th>IV<br><small>morena</small></th><th>V<br><small>oscura</small></th><th>VI<br><small>muy oscura</small></th></tr></thead><tbody>${rows}</tbody></table></div>
+    const cu = catOf("uv", maxUV)[1].toLowerCase();
+    return `<h3>${L("Índice UV y tiempo máximo de exposición al sol", "UV index and maximum sun exposure time")} · ${dayName(tom)}</h3>
+      <p class="ai-inline"><span class="ai-note__tag">${L("Explicación automática", "Automatic explanation")}</span> ${L(`Mañana el índice UV llegará a ${r1(maxUV, 0)} (${cu}). La tabla muestra cuántos minutos puede estar al sol, sin protección, cada tipo de piel antes de quemarse, a la hora de mayor radiación.`, `Tomorrow the UV index will reach ${r1(maxUV, 0)} (${cu}). The table shows how many minutes each skin type can stay in the sun without protection before burning, at the hour of peak radiation.`)}</p>
+      <p class="ai-inline"><span class="ai-note__tag">${L("Recomendación OMS", "WHO recommendation")}</span> ${uvAdvice(maxUV)}</p>
+      <div class="table-wrap"><table class="ixt"><thead><tr><th>${L("Municipio", "Municipality")}</th><th>${L("UV máx.", "Max UV")}</th><th>${L("Hora", "Hour")}</th><th>${L("Piel I<br><small>muy clara</small>", "Skin I<br><small>very fair</small>")}</th><th>II<br><small>${L("clara", "fair")}</small></th><th>III<br><small>${L("morena clara", "light brown")}</small></th><th>IV<br><small>${L("morena", "brown")}</small></th><th>V<br><small>${L("oscura", "dark brown")}</small></th><th>VI<br><small>${L("muy oscura", "very dark")}</small></th></tr></thead><tbody>${rows}</tbody></table></div>
       ${catLegend("uv")}
-      <details class="howto"><summary>¿Cómo se calcula?</summary><p>${METHOD.uv}</p><p>${METHOD.uv_time.replace("300 J/m² para el fototipo III", "200, 250, 300, 450, 600 y 1000 J/m² para los fototipos I a VI")}</p></details>`;
+      <details class="howto"><summary>${L("¿Cómo se calcula?", "How is it calculated?")}</summary><p>${method("uv")}</p><p>${EN() ? METHOD_EN.uv_time.replace("300 J/m² for skin type III", "200, 250, 300, 450, 600 and 1000 J/m² for skin types I to VI") : METHOD.uv_time.replace("300 J/m² para el fototipo III", "200, 250, 300, 450, 600 y 1000 J/m² para los fototipos I a VI")}</p></details>`;
   }
   function panelComfort() {
     const D = M.mun, { tom, idx } = tomorrowIdx(D);
@@ -1131,11 +1203,11 @@
       const hmax = Math.max(...hx), tmax = Math.max(...th), h = parseT(D.times[idx[hx.indexOf(hmax)]]).h;
       return `<tr><th>${esc(m.name)}</th><td>${chip("humidex", hmax, 0)}</td><td>${catOf("humidex", shown(hmax, 0))[1]}</td><td>${chip("thom", tmax, 1)}</td><td>${catOf("thom", shown(tmax, 1))[1]}</td><td>${hourTxt(h)}</td></tr>`;
     }).join("");
-    return `<h3>Humidex y disconfort térmico de Thom · ${dayName(tom)}</h3>
-      <p class="ai-inline"><span class="ai-note__tag">Explicación automática</span> Ambos índices combinan calor y humedad para estimar cuánto le cuesta al cuerpo refrescarse. Valores en naranja o rojo indican que la mayoría de las personas sentirá malestar en las horas centrales del día.</p>
-      <div class="table-wrap"><table class="ixt"><thead><tr><th>Municipio</th><th>Humidex máx.</th><th>Nivel</th><th>Thom máx. (°C)</th><th>Nivel</th><th>Hora pico</th></tr></thead><tbody>${rows}</tbody></table></div>
+    return `<h3>${L("Humidex y disconfort térmico de Thom", "Humidex and Thom discomfort index")} · ${dayName(tom)}</h3>
+      <p class="ai-inline"><span class="ai-note__tag">${L("Explicación automática", "Automatic explanation")}</span> ${L("Ambos índices combinan calor y humedad para estimar cuánto le cuesta al cuerpo refrescarse. Valores en naranja o rojo indican que la mayoría de las personas sentirá malestar en las horas centrales del día.", "Both indices combine heat and humidity to estimate how hard it is for the body to cool down. Orange or red values mean most people will feel discomfort in the middle hours of the day.")}</p>
+      <div class="table-wrap"><table class="ixt"><thead><tr><th>${L("Municipio", "Municipality")}</th><th>${L("Humidex máx.", "Max humidex")}</th><th>${L("Nivel", "Level")}</th><th>${L("Thom máx. (°C)", "Max Thom (°C)")}</th><th>${L("Nivel", "Level")}</th><th>${L("Hora pico", "Peak hour")}</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="cat-legends">${catLegend("humidex")}${catLegend("thom")}</div>
-      <details class="howto"><summary>¿Cómo se calcula?</summary><p>${METHOD.humidex}</p><p>${METHOD.thom}</p></details>`;
+      <details class="howto"><summary>${L("¿Cómo se calcula?", "How is it calculated?")}</summary><p>${method("humidex")}</p><p>${method("thom")}</p></details>`;
   }
   function panelFWI() {
     const D = M.mun;
@@ -1144,20 +1216,21 @@
     days = (days.filter((d) => d >= today).length ? days.filter((d) => d >= today) : days).slice(0, 3);
     const rows = D.municipios.slice().sort((a, b) => a.name.localeCompare(b.name, "es")).map((m) =>
       `<tr><th>${esc(m.name)}</th>${days.map((d) => `<td>${m.fwi[d] ? chip("fwi", m.fwi[d].fwi, 1) : "--"}</td>`).join("")}<td class="num">${r1(m.fwi[days[0]]?.ffmc, 0)}</td><td class="num">${r1(m.fwi[days[0]]?.dmc, 0)}</td><td class="num">${r1(m.fwi[days[0]]?.dc, 0)}</td></tr>`).join("");
-    return `<h3>Índice Meteorológico de Incendios (FWI)</h3>
-      <p class="ai-inline"><span class="ai-note__tag">Explicación automática</span> ${esc(M.summaries.fwi || "")}</p>
-      <div class="table-wrap"><table class="ixt"><thead><tr><th>Municipio</th>${days.map((d) => `<th>${relDay(d, today).replace(/^\w/, (c) => c.toUpperCase())}</th>`).join("")}<th>FFMC</th><th>DMC</th><th>DC</th></tr></thead><tbody>${rows}</tbody></table></div>
+    return `<h3>${L("Índice Meteorológico de Incendios (FWI)", "Fire Weather Index (FWI)")}</h3>
+      <p class="ai-inline"><span class="ai-note__tag">${L("Explicación automática", "Automatic explanation")}</span> ${esc((EN() && M.summariesEn ? M.summariesEn.fwi : M.summaries.fwi) || "")}</p>
+      <div class="table-wrap"><table class="ixt"><thead><tr><th>${L("Municipio", "Municipality")}</th>${days.map((d) => `<th>${cap(relDay(d, today))}</th>`).join("")}<th>FFMC</th><th>DMC</th><th>DC</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${catLegend("fwi")}
-      <details class="howto"><summary>¿Cómo se calcula?</summary><p>${METHOD.fwi}</p>
-      <p>FFMC: humedad del combustible fino (hojarasca). DMC: humedad de la capa orgánica intermedia. DC: sequía profunda del suelo. Con ellos se calculan el ISI (propagación) y el BUI (combustible disponible), que se combinan en el FWI.</p></details>`;
+      <details class="howto"><summary>${L("¿Cómo se calcula?", "How is it calculated?")}</summary><p>${method("fwi")}</p>
+      <p>${L("FFMC: humedad del combustible fino (hojarasca). DMC: humedad de la capa orgánica intermedia. DC: sequía profunda del suelo. Con ellos se calculan el ISI (propagación) y el BUI (combustible disponible), que se combinan en el FWI.", "FFMC: fine fuel moisture (litter). DMC: moisture of the intermediate organic layer. DC: deep soil drought. From them the ISI (spread) and BUI (available fuel) are computed and combined into the FWI.")}</p></details>`;
   }
   function catLegend(key) {
-    return `<ul class="mx-cats mx-cats--row">${CATS[key].map((c) => `<li><i style="background:${c[2]}"></i>${c[1]}</li>`).join("")}</ul>`;
+    return `<ul class="mx-cats mx-cats--row">${CATS[key].map((c) => `<li><i style="background:${c[2]}"></i>${T(c[1])}</li>`).join("")}</ul>`;
   }
   const PANELS = { heat: panelHeat, uv: panelUV, comfort: panelComfort, fwi: panelFWI };
+  let tabNow = "heat";
   function setupTabs() {
     const tabs = [...document.querySelectorAll(".ix-tabs button")];
-    const show = (k) => {
+    const show = (k) => { tabNow = k;
       tabs.forEach((b) => { const on = b.dataset.tab === k; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
       $("#ixPanel").innerHTML = PANELS[k]();
     };
@@ -1169,6 +1242,7 @@
       });
     });
     show("heat");
+    M.showTab = () => show(tabNow);
   }
 
   /* =========================================================
@@ -1180,7 +1254,7 @@
       const A = await getJSON("data/academia.json");
       const f = A.destacado;
       const card = (a, big) => `<article class="paper${big ? " paper--featured" : ""}">
-          ${big ? `<span class="paper__week">Artículo de la semana · ${esc(a.semana)}</span>` : `<span class="paper__week">${esc(a.semana)}</span>`}
+          ${big ? `<span class="paper__week">${L("Artículo de la semana", "Article of the week")} · ${esc(a.semana)}</span>` : `<span class="paper__week">${esc(a.semana)}</span>`}
           <h3>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${esc(a.titulo)}</a>` : esc(a.titulo)}</h3>
           <p class="paper__meta">${esc(a.autores)} · <em>${esc(a.revista)}</em>, ${a.anio}</p>
           ${a.resumen ? `<p>${esc(a.resumen)}</p>` : ""}
@@ -1188,11 +1262,11 @@
         </article>`;
       box.innerHTML = (f ? card(f, true) : "") +
         `<div class="paper-side">
-          ${(A.anteriores || []).map((a) => card(a, false)).join("") || `<p class="muted">Aquí aparecerán los artículos de las semanas anteriores.</p>`}
-          ${A.proximos_temas?.length ? `<div class="paper paper--next"><h4>Próximos temas</h4><ul>${A.proximos_temas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+          ${(A.anteriores || []).map((a) => card(a, false)).join("") || `<p class="muted">${L("Aquí aparecerán los artículos de las semanas anteriores.", "Articles from previous weeks will appear here.")}</p>`}
+          ${A.proximos_temas?.length ? `<div class="paper paper--next"><h4>${L("Próximos temas", "Upcoming topics")}</h4><ul>${A.proximos_temas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
         </div>`;
     } catch (e) {
-      box.innerHTML = `<p class="muted">No se pudieron cargar los artículos (${esc(e.message)}).</p>`;
+      box.innerHTML = `<p class="muted">${L("No se pudieron cargar los artículos", "The articles could not be loaded")} (${esc(e.message)}).</p>`;
     }
   }
 
@@ -1200,7 +1274,8 @@
      Inicio
      ========================================================= */
   async function boot() {
-    if (window.Chart) { Chart.defaults.font.family = cssv("--font"); Chart.defaults.color = cssv("--muted"); Chart.defaults.borderColor = cssv("--line"); }
+    await GI.ready;
+    chartTheme();
     renderAcademia();
     try {
       const [meta, summaries, mun, alerts, elevImg] = await Promise.all([
@@ -1208,6 +1283,7 @@
         getJSON(BASE + "municipios.json"), getJSON(BASE + "alertas.json"), getPNG(BASE + "fields/elev.png"),
       ]);
       M.meta = meta; M.summaries = summaries; M.mun = mun; M.alerts = alerts.alertas;
+      M.summariesEn = await getJSON(BASE + "resumenes_en.json").catch(() => null);
       M.vars = Object.fromEntries(meta.variables.map((v) => [v.key, v]));
       const g = meta.grid, cells = [];
       for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
@@ -1222,10 +1298,7 @@
       let ns = 0; meta.times.forEach((t, i) => { if (t <= now) ns = i; });
       M.nowStep = ns; M.step = ns; M.hourStep = ns;
 
-      const gen = new Date(meta.generated);
-      const src = /multimodelo/i.test(meta.model || "") ? "media de 4 modelos (ECMWF, ICON, ARPEGE, GEM)" : /GFS/.test(meta.model || "") ? "GFS/NOAA" : (meta.model || "");
-      $("#runInfo").innerHTML = `Corrida del <b>${gen.toLocaleString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</b> · ${meta.grid.cells.toLocaleString("es-CO")} celdas de 1 km · ${esc(src)}`;
-      $("#runInfo").title = meta.model || "";
+      runInfo();
 
       await Promise.all([ensureField("wind"), ensureField("wind_dir")]);
       const Q0 = new URLSearchParams(location.search).get("mun");
@@ -1244,10 +1317,36 @@
       draw();
       if (Q.get("vista") === "3d" && M.map.has3D) $("#t3d").click();
       Wind.setStep(M.step); Wind.kick();
+      M.map.setTheme?.(GI.theme);
     } catch (e) {
       console.error(e);
       $("#runInfo").textContent = `No se encontraron los resultados del modelo (${e.message}). Ejecute pipeline/run.py para generarlos.`;
     }
   }
+  function runInfo() {
+    const meta = M.meta; if (!meta) return;
+    const gen = new Date(meta.generated);
+    const multi = /multimodelo/i.test(meta.model || "");
+    const src = multi ? L("media de 4 modelos (ECMWF, ICON, ARPEGE, GEM)", "mean of 4 models (ECMWF, ICON, ARPEGE, GEM)") : /GFS/.test(meta.model || "") ? "GFS/NOAA" : (meta.model || "");
+    $("#runInfo").innerHTML = `${L("Corrida del", "Model run")} <b>${gen.toLocaleString(GI.loc, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</b> · ${meta.grid.cells.toLocaleString(GI.loc)} ${L("celdas de 1 km", "1 km cells")} · ${esc(src)}`;
+    $("#runInfo").title = meta.model || "";
+  }
+  function chartTheme() {
+    if (!window.Chart) return;
+    Chart.defaults.font.family = cssv("--font"); Chart.defaults.color = cssv("--muted"); Chart.defaults.borderColor = cssv("--line");
+  }
+  // Volver a dibujar todo lo que tiene texto cuando cambia el idioma
+  GI.on(() => {
+    if (!M.meta) { renderAcademia(); return; }
+    runInfo(); railHTML(); renderVarText(); renderLegend(); renderTicks(); updateTimeLabel(); renderPanel();
+    Labels.values?.(); refreshProbe();
+    renderMunicipio(); renderAlerts(); M.showTab?.(); renderAcademia();
+  });
+  // Cambiar colores de mapa y gráficas con el tema
+  GI.onTheme((t) => {
+    chartTheme();
+    if (M.mun) renderMunicipio();
+    M.map?.setTheme?.(t);
+  });
   document.addEventListener("DOMContentLoaded", boot);
 })();

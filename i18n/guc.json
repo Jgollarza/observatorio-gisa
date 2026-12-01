@@ -4,79 +4,1409 @@
   "textos": {
     "nav.condiciones": {
       "es": "Condiciones",
-      "guc": ""
+      "guc": "",
+      "en": "Conditions"
     },
     "nav.mapas": {
       "es": "Mapas 1 km",
-      "guc": ""
+      "guc": "",
+      "en": "1 km maps"
     },
     "nav.municipios": {
       "es": "Municipios",
-      "guc": ""
+      "guc": "",
+      "en": "Municipalities"
     },
     "nav.alertas": {
       "es": "Alertas",
-      "guc": ""
+      "guc": "",
+      "en": "Alerts"
     },
     "nav.aire": {
       "es": "Calidad del aire",
-      "guc": ""
+      "guc": "",
+      "en": "Air quality"
     },
     "nav.investigacion": {
       "es": "Investigación",
-      "guc": ""
+      "guc": "",
+      "en": "Research"
     },
     "nav.academia": {
       "es": "Ciencia y Academia",
-      "guc": ""
+      "guc": "",
+      "en": "Science & Academia"
     },
     "nav.director": {
       "es": "Director",
-      "guc": ""
+      "guc": "",
+      "en": ""
     },
     "mapas.eyebrow": {
       "es": "Modelo GISA · resolución de 1 km",
-      "guc": ""
+      "guc": "",
+      "en": "GISA model · 1 km resolution"
     },
     "mapas.title": {
       "es": "Mapas de La Guajira",
-      "guc": ""
+      "guc": "",
+      "en": "Maps of La Guajira"
     },
     "mapas.sub": {
       "es": "Pronóstico horario para las próximas 48 horas en una malla de 1 km, unas diez veces más fina que los modelos globales. Elige una variable o un índice, mueve la línea de tiempo o dale reproducir.",
-      "guc": ""
+      "guc": "",
+      "en": "Hourly forecast for the next 48 hours on a 1 km grid, about ten times finer than global models. Choose a variable or an index, move the timeline or press play."
     },
     "mun.eyebrow": {
       "es": "Pronóstico horario · 15 municipios",
-      "guc": ""
+      "guc": "",
+      "en": "Hourly forecast · 15 municipalities"
     },
     "mun.title": {
       "es": "Pronóstico por municipio",
-      "guc": ""
+      "guc": "",
+      "en": "Forecast by municipality"
     },
     "al.eyebrow": {
       "es": "Eventos y alertas comunitarias",
-      "guc": ""
+      "guc": "",
+      "en": "Community events and alerts"
     },
     "al.title": {
       "es": "Alertas e índices de bienestar",
-      "guc": ""
+      "guc": "",
+      "en": "Alerts and well-being indices"
     },
     "al.sub": {
       "es": "Índices que traducen el pronóstico en riesgos concretos para la salud y el territorio: calor, radiación solar, disconfort térmico e incendios forestales.",
-      "guc": ""
+      "guc": "",
+      "en": "Indices that turn the forecast into concrete risks for health and the land: heat, solar radiation, thermal discomfort and wildfires."
     },
     "ac.eyebrow": {
       "es": "Divulgación científica",
-      "guc": ""
+      "guc": "",
+      "en": "Science outreach"
     },
     "ac.title": {
       "es": "Ciencia y Academia",
-      "guc": ""
+      "guc": "",
+      "en": "Science & Academia"
     },
     "ac.sub": {
       "es": "Cada semana, un artículo académico de interés sobre el clima, el ambiente y la atmósfera de La Guajira, seleccionado por los profesores del grupo.",
+      "guc": "",
+      "en": "Every week, an academic article of interest on the climate, environment and atmosphere of La Guajira, selected by the group's faculty."
+    },
+    "c.saltar-al-contenido": {
+      "es": "Saltar al contenido",
+      "en": "Skip to content",
+      "guc": ""
+    },
+    "c.observatorio-atmosferico-de-la-guajira-inicio": {
+      "es": "Observatorio Atmosférico de La Guajira, inicio",
+      "en": "La Guajira Atmospheric Observatory, home",
+      "guc": ""
+    },
+    "c.observatorio-atmosferico": {
+      "es": "Observatorio Atmosférico",
+      "en": "Atmospheric Observatory",
+      "guc": ""
+    },
+    "c.principal": {
+      "es": "Principal",
+      "en": "Main",
+      "guc": ""
+    },
+    "c.noticias": {
+      "es": "Noticias",
+      "en": "News",
+      "guc": ""
+    },
+    "c.datos": {
+      "es": "Datos",
+      "en": "Data",
+      "guc": ""
+    },
+    "c.equipo": {
+      "es": "Equipo",
+      "en": "Team",
+      "guc": ""
+    },
+    "c.idioma": {
+      "es": "Idioma",
+      "en": "Language",
+      "guc": ""
+    },
+    "c.cambiar-a-modo-claro": {
+      "es": "Cambiar a modo claro",
+      "en": "Switch to light mode",
+      "guc": ""
+    },
+    "c.cambiar-a-modo-oscuro": {
+      "es": "Cambiar a modo oscuro",
+      "en": "Switch to dark mode",
+      "guc": ""
+    },
+    "c.abrir-menu": {
+      "es": "Abrir menú",
+      "en": "Open menu",
+      "guc": ""
+    },
+    "c.mapa-interactivo-del-pronostico-a-1": {
+      "es": "Mapa interactivo del pronóstico a 1 km de La Guajira. Use dos dedos o Ctrl + rueda para acercar.",
+      "en": "Interactive 1 km forecast map of La Guajira. Use two fingers or Ctrl + scroll to zoom.",
+      "guc": ""
+    },
+    "c.cargando-la-ultima-corrida-del-modelo": {
+      "es": "Cargando la última corrida del modelo…",
+      "en": "Loading the latest model run…",
+      "guc": ""
+    },
+    "c.variable-del-mapa": {
+      "es": "Variable del mapa",
+      "en": "Map variable",
+      "guc": ""
+    },
+    "c.herramientas-del-mapa": {
+      "es": "Herramientas del mapa",
+      "en": "Map tools",
+      "guc": ""
+    },
+    "c.acercar": {
+      "es": "Acercar",
+      "en": "Zoom in",
+      "guc": ""
+    },
+    "c.alejar": {
+      "es": "Alejar",
+      "en": "Zoom out",
+      "guc": ""
+    },
+    "c.ver-el-relieve-en-3d": {
+      "es": "Ver el relieve en 3D",
+      "en": "View the terrain in 3D",
+      "guc": ""
+    },
+    "c.capas-del-mapa": {
+      "es": "Capas del mapa",
+      "en": "Map layers",
+      "guc": ""
+    },
+    "c.ir-a-mi-ubicacion": {
+      "es": "Ir a mi ubicación",
+      "en": "Go to my location",
+      "guc": ""
+    },
+    "c.mapa-base": {
+      "es": "Mapa base",
+      "en": "Base map",
+      "guc": ""
+    },
+    "c.relieve": {
+      "es": "Relieve",
+      "en": "Terrain",
+      "guc": ""
+    },
+    "c.satelite": {
+      "es": "Satélite",
+      "en": "Satellite",
+      "guc": ""
+    },
+    "c.particulas-de-viento": {
+      "es": "Partículas de viento",
+      "en": "Wind particles",
+      "guc": ""
+    },
+    "c.valores-en-los-municipios": {
+      "es": "Valores en los municipios",
+      "en": "Values at town centres",
+      "guc": ""
+    },
+    "c.opacidad-del-pronostico": {
+      "es": "Opacidad del pronóstico",
+      "en": "Forecast opacity",
+      "guc": ""
+    },
+    "c.reproducir": {
+      "es": "Reproducir",
+      "en": "Play",
+      "guc": ""
+    },
+    "c.pausar": {
+      "es": "Pausar",
+      "en": "Pause",
+      "guc": ""
+    },
+    "c.hora-del-pronostico": {
+      "es": "Hora del pronóstico",
+      "en": "Forecast hour",
+      "guc": ""
+    },
+    "c.detalle-del-municipio-y-explicacion-del": {
+      "es": "Detalle del municipio y explicación del mapa",
+      "en": "Municipality details and map explanation",
+      "guc": ""
+    },
+    "c.expandir-panel": {
+      "es": "Expandir panel",
+      "en": "Expand panel",
+      "guc": ""
+    },
+    "c.contraer-panel": {
+      "es": "Contraer panel",
+      "en": "Collapse panel",
+      "guc": ""
+    },
+    "c.municipio": {
+      "es": "Municipio",
+      "en": "Municipality",
+      "guc": ""
+    },
+    "c.pronostico-completo-del-municipio": {
+      "es": "Pronóstico completo del municipio",
+      "en": "Full forecast for the municipality",
+      "guc": ""
+    },
+    "c.este-mapa": {
+      "es": "Este mapa",
+      "en": "This map",
+      "guc": ""
+    },
+    "c.explicacion-automatica": {
+      "es": "Explicación automática",
+      "en": "Automatic explanation",
+      "guc": ""
+    },
+    "c.cargando": {
+      "es": "Cargando…",
+      "en": "Loading…",
+      "guc": ""
+    },
+    "c.como-se-calcula": {
+      "es": "¿Cómo se calcula?",
+      "en": "How is it calculated?",
+      "guc": ""
+    },
+    "c.resumen-automatico-a-partir-del-modelo": {
+      "es": "Resumen automático a partir del modelo",
+      "en": "Automatic summary from the model",
+      "guc": ""
+    },
+    "c.cargando-alertas": {
+      "es": "Cargando alertas…",
+      "en": "Loading alerts…",
+      "guc": ""
+    },
+    "c.alertas-orientativas-calculadas-por-el-modelo": {
+      "es": "Alertas orientativas calculadas por el modelo académico del grupo GISA a partir del pronóstico. Las alertas oficiales en Colombia las emite el IDEAM: consulte",
+      "en": "Indicative alerts computed by the GISA group's academic model from the forecast. Official alerts in Colombia are issued by IDEAM: see",
+      "guc": ""
+    },
+    "c.pronosticos-y-alertas-del-ideam": {
+      "es": "Pronósticos y Alertas del IDEAM",
+      "en": "IDEAM Forecasts and Alerts",
+      "guc": ""
+    },
+    "c.y-ante-una-emergencia-la-linea": {
+      "es": "y, ante una emergencia, la línea 123.",
+      "en": "and, in an emergency, call 123.",
+      "guc": ""
+    },
+    "c.indices": {
+      "es": "Índices",
+      "en": "Indices",
+      "guc": ""
+    },
+    "c.indice-de-calor": {
+      "es": "Índice de calor",
+      "en": "Heat index",
+      "guc": ""
+    },
+    "c.uv-y-exposicion-al-sol": {
+      "es": "UV y exposición al sol",
+      "en": "UV and sun exposure",
+      "guc": ""
+    },
+    "c.humidex-y-thom": {
+      "es": "Humidex y Thom",
+      "en": "Humidex and Thom",
+      "guc": ""
+    },
+    "c.incendios-fwi": {
+      "es": "Incendios (FWI)",
+      "en": "Wildfires (FWI)",
+      "guc": ""
+    },
+    "c.resumen-automatico": {
+      "es": "Resumen automático",
+      "en": "Automatic summary",
+      "guc": ""
+    },
+    "c.temperatura-y-sensacion-termica": {
+      "es": "Temperatura y sensación térmica",
+      "en": "Temperature and feels-like",
+      "guc": ""
+    },
+    "c.c-cada-hora-la-linea-punteada": {
+      "es": "°C, cada hora. La línea punteada es el índice de calor.",
+      "en": "°C, hourly. The dashed line is the heat index.",
+      "guc": ""
+    },
+    "c.grafica-horaria-de-temperatura-e-indice": {
+      "es": "Gráfica horaria de temperatura e índice de calor",
+      "en": "Hourly chart of temperature and heat index",
+      "guc": ""
+    },
+    "c.humedad-relativa": {
+      "es": "Humedad relativa",
+      "en": "Relative humidity",
+      "guc": ""
+    },
+    "c.a-2-metros-cada-hora": {
+      "es": "% a 2 metros, cada hora.",
+      "en": "% at 2 metres, hourly.",
+      "guc": ""
+    },
+    "c.grafica-horaria-de-humedad-relativa": {
+      "es": "Gráfica horaria de humedad relativa",
+      "en": "Hourly chart of relative humidity",
+      "guc": ""
+    },
+    "c.precipitacion": {
+      "es": "Precipitación",
+      "en": "Precipitation",
+      "guc": ""
+    },
+    "c.mm-por-hora-y-acumulado": {
+      "es": "mm por hora y acumulado.",
+      "en": "mm per hour and accumulated.",
+      "guc": ""
+    },
+    "c.grafica-horaria-de-precipitacion": {
+      "es": "Gráfica horaria de precipitación",
+      "en": "Hourly chart of precipitation",
+      "guc": ""
+    },
+    "c.viento-a-10-metros": {
+      "es": "Viento a 10 metros",
+      "en": "Wind at 10 metres",
+      "guc": ""
+    },
+    "c.velocidad-y-rafagas-ms-las-flechas": {
+      "es": "Velocidad y ráfagas (m/s). Las flechas indican hacia dónde sopla.",
+      "en": "Speed and gusts (m/s). Arrows show where the wind blows to.",
+      "guc": ""
+    },
+    "c.grafica-horaria-de-viento-y-rafagas": {
+      "es": "Gráfica horaria de viento y ráfagas",
+      "en": "Hourly chart of wind and gusts",
+      "guc": ""
+    },
+    "c.grupo-de-investigacion-gisa-cada-semana": {
+      "es": "Grupo de Investigación GISA · cada semana",
+      "en": "GISA Research Group · every week",
+      "guc": ""
+    },
+    "c.noticias-y-articulos-de-investigacion-escritos": {
+      "es": "Noticias y artículos de investigación escritos por los profesores del grupo sobre el clima, el ambiente y la atmósfera de La Guajira.",
+      "en": "News and research articles written by the group's faculty on the climate, environment and atmosphere of La Guajira.",
+      "guc": ""
+    },
+    "c.filtrar-noticias": {
+      "es": "Filtrar noticias",
+      "en": "Filter news",
+      "guc": ""
+    },
+    "c.todo": {
+      "es": "Todo",
+      "en": "All",
+      "guc": ""
+    },
+    "c.articulos-de-investigacion": {
+      "es": "Artículos de investigación",
+      "en": "Research articles",
+      "guc": ""
+    },
+    "c.cargando-noticias": {
+      "es": "Cargando noticias…",
+      "en": "Loading news…",
+      "guc": ""
+    },
+    "c.es-profesor-del-grupo-publique-una": {
+      "es": "¿Es profesor del grupo? Publique una noticia",
+      "en": "Are you a faculty member of the group? Post a news item",
+      "guc": ""
+    },
+    "c.tiempo-real-red-de-consulta": {
+      "es": "Tiempo real · red de consulta",
+      "en": "Real time · query network",
+      "guc": ""
+    },
+    "c.condiciones-actuales-y-estaciones": {
+      "es": "Condiciones actuales y estaciones",
+      "en": "Current conditions and stations",
+      "guc": ""
+    },
+    "c.condiciones-de-este-momento-en-cada": {
+      "es": "Condiciones de este momento en cada punto de consulta. Toca una estación para ver su pronóstico, la rosa de vientos y la calidad del aire. Las coordenadas son de referencia y se reemplazarán por las estaciones reales del proyecto.",
+      "en": "Conditions right now at each query point. Tap a station to see its forecast, wind rose and air quality. Coordinates are for reference and will be replaced by the project's real stations.",
+      "guc": ""
+    },
+    "c.mapa-de-estaciones": {
+      "es": "Mapa de estaciones",
+      "en": "Station map",
+      "guc": ""
+    },
+    "c.pendiente-de-definir-con-el-director": {
+      "es": "Pendiente de definir con el director",
+      "en": "To be defined with the director",
+      "guc": ""
+    },
+    "c.listado-oficial-de-estaciones-propias-automaticas": {
+      "es": "Listado oficial de estaciones propias (automáticas o de muestreo), equipos, variables medidas y frecuencia de registro.",
+      "en": "Official list of the project's own stations (automatic or sampling), equipment, measured variables and recording frequency.",
+      "guc": ""
+    },
+    "c.tendencia-semanal-por-estacion": {
+      "es": "Tendencia semanal por estación",
+      "en": "Weekly trend by station",
+      "guc": ""
+    },
+    "c.ultimos-7-dias-y-proximos-7": {
+      "es": "Últimos 7 días y próximos 7 días",
+      "en": "Last 7 days and next 7 days",
+      "guc": ""
+    },
+    "c.estacion": {
+      "es": "Estación",
+      "en": "Station",
+      "guc": ""
+    },
+    "c.temperatura-y-precipitacion": {
+      "es": "Temperatura y precipitación",
+      "en": "Temperature and precipitation",
+      "guc": ""
+    },
+    "c.temperatura-maxima-y-minima-diaria-c": {
+      "es": "Temperatura máxima y mínima diaria (°C) y lluvia acumulada (mm).",
+      "en": "Daily maximum and minimum temperature (°C) and accumulated rain (mm).",
+      "guc": ""
+    },
+    "c.grafica-diaria-de-temperatura-y-lluvia": {
+      "es": "Gráfica diaria de temperatura y lluvia",
+      "en": "Daily chart of temperature and rain",
+      "guc": ""
+    },
+    "c.rosa-de-vientos": {
+      "es": "Rosa de vientos",
+      "en": "Wind rose",
+      "guc": ""
+    },
+    "c.frecuencia-horaria-de-la-direccion-del": {
+      "es": "Frecuencia horaria de la dirección del viento en los últimos 7 días, por rangos de velocidad (m/s).",
+      "en": "Hourly frequency of wind direction over the last 7 days, by speed range (m/s).",
+      "guc": ""
+    },
+    "c.material-particulado": {
+      "es": "Material particulado",
+      "en": "Particulate matter",
+      "guc": ""
+    },
+    "c.estimaciones-horarias-de-pm10-pm25-y": {
+      "es": "Estimaciones horarias de PM10, PM2.5 y polvo mineral (modelo CAMS, Copernicus) comparadas con la norma colombiana y la guía de la OMS.",
+      "en": "Hourly estimates of PM10, PM2.5 and mineral dust (CAMS model, Copernicus) compared with the Colombian standard and the WHO guideline.",
+      "guc": ""
+    },
+    "c.serie-horaria-de-material-particulado": {
+      "es": "Serie horaria de material particulado",
+      "en": "Hourly particulate matter series",
+      "guc": ""
+    },
+    "c.serie-horaria-de-pm10-pm25-y": {
+      "es": "Serie horaria de PM10, PM2.5 y polvo",
+      "en": "Hourly series of PM10, PM2.5 and dust",
+      "guc": ""
+    },
+    "c.niveles-de-referencia-para-material-particulado": {
+      "es": "Niveles de referencia para material particulado (µg/m³)",
+      "en": "Reference levels for particulate matter (µg/m³)",
+      "guc": ""
+    },
+    "c.contaminante": {
+      "es": "Contaminante",
+      "en": "Pollutant",
+      "guc": ""
+    },
+    "c.tiempo-de-exposicion": {
+      "es": "Tiempo de exposición",
+      "en": "Exposure time",
+      "guc": ""
+    },
+    "c.colombia-res-2254-de-2017": {
+      "es": "Colombia · Res. 2254 de 2017",
+      "en": "Colombia · Res. 2254 of 2017",
+      "guc": ""
+    },
+    "c.oms-guia-2021": {
+      "es": "OMS · Guía 2021",
+      "en": "WHO · 2021 Guideline",
+      "guc": ""
+    },
+    "c.24-horas": {
+      "es": "24 horas",
+      "en": "24 hours",
+      "guc": ""
+    },
+    "c.anual": {
+      "es": "Anual",
+      "en": "Annual",
+      "guc": ""
+    },
+    "c.datos-abiertos": {
+      "es": "Datos abiertos",
+      "en": "Open data",
+      "guc": ""
+    },
+    "c.descarga-de-datos": {
+      "es": "Descarga de datos",
+      "en": "Data download",
+      "guc": ""
+    },
+    "c.los-calculos-de-cada-corrida-del": {
+      "es": "Los cálculos de cada corrida del modelo GISA en archivos que se abren en Excel, R o Python: series horarias por municipio, resumen diario, índices y la malla de 1 km.",
+      "en": "The calculations of each GISA model run in files you can open in Excel, R or Python: hourly series by municipality, daily summary, indices and the 1 km grid.",
+      "guc": ""
+    },
+    "c.licencia": {
+      "es": "Licencia.",
+      "en": "Licence.",
+      "guc": ""
+    },
+    "c.datos-abiertos-con-fines-academicos-licencia": {
+      "es": "Datos abiertos con fines académicos, licencia CC BY 4.0.",
+      "en": "Open data for academic use, CC BY 4.0 licence.",
+      "guc": ""
+    },
+    "c.como-citar": {
+      "es": "Cómo citar.",
+      "en": "How to cite.",
+      "guc": ""
+    },
+    "c.gisauniguajira-observatorio-atmosferico-de-la-guajira": {
+      "es": "GISA-Uniguajira, Observatorio Atmosférico de La Guajira, modelo de 1 km, fecha de la corrida.",
+      "en": "GISA-Uniguajira, La Guajira Atmospheric Observatory, 1 km model, run date.",
+      "guc": ""
+    },
+    "c.son-estimaciones-de-un-modelo-academico": {
+      "es": "Son estimaciones de un modelo académico y no sustituyen los datos oficiales del IDEAM.",
+      "en": "These are estimates from an academic model and do not replace IDEAM's official data.",
+      "guc": ""
+    },
+    "c.contexto": {
+      "es": "Contexto",
+      "en": "Context",
+      "guc": ""
+    },
+    "c.el-clima-de-la-guajira": {
+      "es": "El clima de La Guajira",
+      "en": "The climate of La Guajira",
+      "guc": ""
+    },
+    "c.rasgos-que-condicionan-el-tiempo-y": {
+      "es": "Rasgos que condicionan el tiempo y la dispersión de contaminantes en la península.",
+      "en": "Features that shape the weather and the dispersion of pollutants on the peninsula.",
+      "guc": ""
+    },
+    "c.vientos-alisios-del-noreste": {
+      "es": "Vientos alisios del noreste",
+      "en": "Northeast trade winds",
+      "guc": ""
+    },
+    "c.el-viento-dominante-sopla-del-ne": {
+      "es": "El viento dominante sopla del NE, NNE y ENE, con velocidades típicas de 2 a 5 m/s en la zona carbonífera del sur y más intensas hacia la Alta Guajira.",
+      "en": "The prevailing wind blows from the NE, NNE and ENE, with typical speeds of 2 to 5 m/s in the southern coal-mining area and stronger towards Upper Guajira.",
+      "guc": ""
+    },
+    "c.regimen-bimodal-de-lluvias": {
+      "es": "Régimen bimodal de lluvias",
+      "en": "Bimodal rainfall regime",
+      "guc": ""
+    },
+    "c.dos-temporadas-lluviosas-abrilmayo-y-septiembrediciembre": {
+      "es": "Dos temporadas lluviosas (abril–mayo y septiembre–diciembre) y dos secas (enero–febrero y junio–agosto). La precipitación anual es baja, cerca de 400 mm en la zona media.",
+      "en": "Two rainy seasons (April–May and September–December) and two dry seasons (January–February and June–August). Annual rainfall is low, about 400 mm in the middle zone.",
+      "guc": ""
+    },
+    "c.calor-semiarido": {
+      "es": "Calor semiárido",
+      "en": "Semi-arid heat",
+      "guc": ""
+    },
+    "c.temperaturas-entre-13-y-37-c": {
+      "es": "Temperaturas entre 13 y 37 °C, con promedio cercano a 29 °C, y humedad relativa media alrededor de 65 %.",
+      "en": "Temperatures between 13 and 37 °C, averaging about 29 °C, with mean relative humidity around 65 %.",
+      "guc": ""
+    },
+    "c.polvo-del-sahara-e-incendios": {
+      "es": "Polvo del Sahara e incendios",
+      "en": "Saharan dust and wildfires",
+      "guc": ""
+    },
+    "c.la-llegada-de-polvo-sahariano-y": {
+      "es": "La llegada de polvo sahariano y las quemas de biomasa influyen en la variación anual del material particulado en el norte de Colombia.",
+      "en": "The arrival of Saharan dust and biomass burning influence the annual variation of particulate matter in northern Colombia.",
+      "guc": ""
+    },
+    "c.relieve-que-canaliza": {
+      "es": "Relieve que canaliza",
+      "en": "Terrain that channels the flow",
+      "guc": ""
+    },
+    "c.el-valle-del-rio-rancheria-entre": {
+      "es": "El valle del río Ranchería, entre la Sierra Nevada de Santa Marta y la Serranía del Perijá, encauza el flujo del aire y las emisiones de la minería a cielo abierto.",
+      "en": "The Ranchería river valley, between the Sierra Nevada de Santa Marta and the Serranía del Perijá, channels the airflow and open-pit mining emissions.",
+      "guc": ""
+    },
+    "c.aerosol-marino": {
+      "es": "Aerosol marino",
+      "en": "Marine aerosol",
+      "guc": ""
+    },
+    "c.en-la-franja-costera-riohacha-manaure": {
+      "es": "En la franja costera (Riohacha, Manaure, Uribia), el aerosol marino aporta sodio y cloruro al material particulado.",
+      "en": "Along the coast (Riohacha, Manaure, Uribia), marine aerosol adds sodium and chloride to particulate matter.",
+      "guc": ""
+    },
+    "c.fuente-sintesis-de-publicaciones-del-grupo": {
+      "es": "Fuente: síntesis de publicaciones del grupo GISA (Rojano, Arregocés y Restrepo, 2024; ver sección de publicaciones). Curvas de nivel calculadas con el modelo de elevación del terreno usado por el modelo GISA.",
+      "en": "Source: synthesis of GISA group publications (Rojano, Arregocés and Restrepo, 2024; see the publications section). Contour lines computed from the terrain elevation model used by the GISA model.",
+      "guc": ""
+    },
+    "c.grupo-de-investigacion-gisa-facultad-de": {
+      "es": "Grupo de Investigación GISA · Facultad de Ingeniería",
+      "en": "GISA Research Group · Faculty of Engineering",
+      "guc": ""
+    },
+    "c.lineas-de-investigacion": {
+      "es": "Líneas de investigación",
+      "en": "Research lines",
+      "guc": ""
+    },
+    "c.mas-de-una-decada-de-estudio": {
+      "es": "Más de una década de estudio de la atmósfera de La Guajira, en alianza con el Grupo Procesos Fisicoquímicos Aplicados de la Universidad de Antioquia.",
+      "en": "More than a decade studying the atmosphere of La Guajira, in partnership with the Applied Physicochemical Processes Group of the University of Antioquia.",
+      "guc": ""
+    },
+    "c.material-particulado-y-mineria": {
+      "es": "Material particulado y minería",
+      "en": "Particulate matter and mining",
+      "guc": ""
+    },
+    "c.caracterizacion-de-pst-pm10-y-pm25": {
+      "es": "Caracterización de PST, PM10 y PM2.5, metales pesados, iones solubles y carbono orgánico y elemental en el área de influencia de la mina de carbón a cielo abierto más grande de Latinoamérica.",
+      "en": "Characterisation of TSP, PM10 and PM2.5, heavy metals, soluble ions and organic and elemental carbon around the largest open-pit coal mine in Latin America.",
+      "guc": ""
+    },
+    "c.modelacion-de-la-dispersion": {
+      "es": "Modelación de la dispersión",
+      "en": "Dispersion modelling",
+      "guc": ""
+    },
+    "c.simulacion-del-transporte-de-contaminantes-con": {
+      "es": "Simulación del transporte de contaminantes con CALMET-CALPUFF y modelos tipo puff y gaussianos aplicados a fuentes mineras e industriales del departamento.",
+      "en": "Simulation of pollutant transport with CALMET-CALPUFF and puff and Gaussian models applied to mining and industrial sources in the department.",
+      "guc": ""
+    },
+    "c.meteorologia-y-capa-limite": {
+      "es": "Meteorología y capa límite",
+      "en": "Meteorology and boundary layer",
+      "guc": ""
+    },
+    "c.analisis-de-los-factores-meteorologicos-que": {
+      "es": "Análisis de los factores meteorológicos que controlan las concentraciones y evaluación de esquemas de capa límite planetaria con el modelo WRF en el norte de Colombia.",
+      "en": "Analysis of the meteorological factors that control concentrations and evaluation of planetary boundary layer schemes with the WRF model in northern Colombia.",
+      "guc": ""
+    },
+    "c.teledeteccion-satelital": {
+      "es": "Teledetección satelital",
+      "en": "Satellite remote sensing",
+      "guc": ""
+    },
+    "c.comparacion-de-mediciones-en-superficie-con": {
+      "es": "Comparación de mediciones en superficie con productos satelitales y de reanálisis (CAMS) para ampliar la cobertura del monitoreo.",
+      "en": "Comparison of surface measurements with satellite and reanalysis products (CAMS) to extend monitoring coverage.",
+      "guc": ""
+    },
+    "c.salud-ambiental": {
+      "es": "Salud ambiental",
+      "en": "Environmental health",
+      "guc": ""
+    },
+    "c.evaluacion-del-riesgo-para-la-salud": {
+      "es": "Evaluación del riesgo para la salud por material particulado con AirQ+ y estimación de la fracción de ingesta en poblaciones cercanas a la minería.",
+      "en": "Health risk assessment for particulate matter with AirQ+ and estimation of the intake fraction in communities near mining.",
+      "guc": ""
+    },
+    "c.eventos-regionales": {
+      "es": "Eventos regionales",
+      "en": "Regional events",
+      "guc": ""
+    },
+    "c.influencia-de-incendios-forestales-polvo-del": {
+      "es": "Influencia de incendios forestales, polvo del Sahara y del confinamiento por COVID-19 en las redes de calidad del aire del Caribe colombiano.",
+      "en": "Influence of wildfires, Saharan dust and the COVID-19 lockdown on air quality networks in the Colombian Caribbean.",
+      "guc": ""
+    },
+    "c.cargando-articulos": {
+      "es": "Cargando artículos…",
+      "en": "Loading articles…",
+      "guc": ""
+    },
+    "c.produccion-cientifica": {
+      "es": "Producción científica",
+      "en": "Scientific output",
+      "guc": ""
+    },
+    "c.publicaciones": {
+      "es": "Publicaciones",
+      "en": "Publications",
+      "guc": ""
+    },
+    "c.filtrar-por-tema": {
+      "es": "Filtrar por tema",
+      "en": "Filter by topic",
+      "guc": ""
+    },
+    "c.buscar": {
+      "es": "Buscar",
+      "en": "Search",
+      "guc": ""
+    },
+    "c.titulo-revista-autor-o-ano": {
+      "es": "Título, revista, autor o año",
+      "en": "Title, journal, author or year",
+      "guc": ""
+    },
+    "c.ver-perfil-en-google-scholar": {
+      "es": "Ver perfil en Google Scholar",
+      "en": "View Google Scholar profile",
+      "guc": ""
+    },
+    "c.ver-perfil-en-orcid": {
+      "es": "Ver perfil en ORCID",
+      "en": "View ORCID profile",
+      "guc": ""
+    },
+    "c.lista-preliminar-compilada-de-bases-publicas": {
+      "es": "Lista preliminar, compilada de bases públicas. Debe validarse con el Dr. Arregocés (autoría completa, DOI y publicaciones faltantes).",
+      "en": "Preliminary list compiled from public databases. To be validated with Dr. Arregocés (full authorship, DOIs and missing publications).",
+      "guc": ""
+    },
+    "c.grupo-de-investigacion-gisa": {
+      "es": "Grupo de Investigación GISA",
+      "en": "GISA Research Group",
+      "guc": ""
+    },
+    "c.equipo-del-proyecto": {
+      "es": "Equipo del proyecto",
+      "en": "Project team",
+      "guc": ""
+    },
+    "c.director-del-proyecto-grupo-de-investigacion": {
+      "es": "Director del proyecto · Grupo de Investigación GISA",
+      "en": "Project director · GISA Research Group",
+      "guc": ""
+    },
+    "c.investigador-de-la-facultad-de-ingenieria": {
+      "es": "Investigador de la Facultad de Ingeniería de la Universidad de La Guajira. Su trabajo se centra en la calidad del aire, la meteorología y la modelación atmosférica en La Guajira y el Caribe colombiano: material particulado en zonas mineras, dispersión de contaminantes con CALPUFF y WRF, teledetección satelital y riesgo para la salud.",
+      "en": "Researcher at the Faculty of Engineering of the University of La Guajira. His work focuses on air quality, meteorology and atmospheric modelling in La Guajira and the Colombian Caribbean: particulate matter in mining areas, pollutant dispersion with CALPUFF and WRF, satellite remote sensing and health risk.",
+      "guc": ""
+    },
+    "c.meteorologia": {
+      "es": "Meteorología",
+      "en": "Meteorology",
+      "guc": ""
+    },
+    "c.modelacion-atmosferica": {
+      "es": "Modelación atmosférica",
+      "en": "Atmospheric modelling",
+      "guc": ""
+    },
+    "c.colaborador-del-proyecto-grupo-de-investigacion": {
+      "es": "Colaborador del proyecto · Grupo de Investigación GISA",
+      "en": "Project collaborator · GISA Research Group",
+      "guc": ""
+    },
+    "c.profesor-asociado-de-la-facultad-de": {
+      "es": "Profesor asociado de la Facultad de Ingeniería de la Universidad de La Guajira y magíster en Ingeniería Ambiental. Coautor de los estudios del grupo sobre material particulado, iones solubles e incendios forestales en el Caribe colombiano.",
+      "en": "Associate professor at the Faculty of Engineering of the University of La Guajira, with a master's degree in Environmental Engineering. Co-author of the group's studies on particulate matter, soluble ions and wildfires in the Colombian Caribbean.",
+      "guc": ""
+    },
+    "c.ingenieria-ambiental": {
+      "es": "Ingeniería ambiental",
+      "en": "Environmental engineering",
+      "guc": ""
+    },
+    "c.perfil-orcid": {
+      "es": "Perfil ORCID",
+      "en": "ORCID profile",
+      "guc": ""
+    },
+    "c.observatorio-atmosferico-universidad-de-la-guajira": {
+      "es": "Observatorio Atmosférico · Universidad de La Guajira",
+      "en": "Atmospheric Observatory · University of La Guajira",
+      "guc": ""
+    },
+    "c.grupo-de-investigacion-gisa-programa-de": {
+      "es": "Grupo de Investigación GISA · Programa de Ingeniería Ambiental · Facultad de Ingeniería",
+      "en": "GISA Research Group · Environmental Engineering Programme · Faculty of Engineering",
+      "guc": ""
+    },
+    "c.director-del-proyecto-dr-heli-a": {
+      "es": "Director del proyecto: Dr. Heli A. Arregocés",
+      "en": "Project director: Dr. Heli A. Arregocés",
+      "guc": ""
+    },
+    "c.estadisticas-de-visitas": {
+      "es": "Estadísticas de visitas",
+      "en": "Visitor statistics",
+      "guc": ""
+    },
+    "c.fuentes-de-datos-y-creditos": {
+      "es": "Fuentes de datos y créditos",
+      "en": "Data sources and credits",
+      "guc": ""
+    },
+    "c.pronostico-media-multimodelo-de-ecmwf-dwd": {
+      "es": "Pronóstico: media multimodelo de ECMWF, DWD, Météo-France y ECCC, e índice UV de NOAA, vía",
+      "en": "Forecast: multi-model mean of ECMWF, DWD, Météo-France and ECCC, and UV index from NOAA, via",
+      "guc": ""
+    },
+    "c.reducida-a-1-km-por-el": {
+      "es": ", reducida a 1 km por el modelo GISA · Calidad del aire: Copernicus CAMS · Relieve: Terrain Tiles (Mapzen, AWS Open Data) · Mapas: MapLibre, Leaflet, Esri, © OpenStreetMap · Íconos: Meteocons (Bas Milius, MIT)",
+      "en": ", downscaled to 1 km by the GISA model · Air quality: Copernicus CAMS · Terrain: Terrain Tiles (Mapzen, AWS Open Data) · Maps: MapLibre, Leaflet, Esri, © OpenStreetMap · Icons: Meteocons (Bas Milius, MIT)",
+      "guc": ""
+    },
+    "c.los-datos-mostrados-son-estimaciones-de": {
+      "es": "Los datos mostrados son estimaciones de modelos y no sustituyen la información oficial del IDEAM ni de las autoridades ambientales.",
+      "en": "The data shown are model estimates and do not replace official information from IDEAM or environmental authorities.",
+      "guc": ""
+    },
+    "c.temperatura-a-2-m": {
+      "es": "Temperatura a 2 m",
+      "en": "Temperature at 2 m",
+      "guc": ""
+    },
+    "c.humedad-relativa-a-2-m": {
+      "es": "Humedad relativa a 2 m",
+      "en": "Relative humidity at 2 m",
+      "guc": ""
+    },
+    "c.viento-a-10-m": {
+      "es": "Viento a 10 m",
+      "en": "Wind at 10 m",
+      "guc": ""
+    },
+    "c.direccion-del-viento": {
+      "es": "Dirección del viento",
+      "en": "Wind direction",
+      "guc": ""
+    },
+    "c.precipitacion-horaria": {
+      "es": "Precipitación horaria",
+      "en": "Hourly precipitation",
+      "guc": ""
+    },
+    "c.precipitacion-acumulada": {
+      "es": "Precipitación acumulada",
+      "en": "Accumulated precipitation",
+      "guc": ""
+    },
+    "c.presion-a-nivel-del-mar": {
+      "es": "Presión a nivel del mar",
+      "en": "Sea-level pressure",
+      "guc": ""
+    },
+    "c.radiacion-solar-en-superficie": {
+      "es": "Radiación solar en superficie",
+      "en": "Surface solar radiation",
+      "guc": ""
+    },
+    "c.indice-uv": {
+      "es": "Índice UV",
+      "en": "UV index",
+      "guc": ""
+    },
+    "c.tiempo-maximo-de-exposicion-al-sol": {
+      "es": "Tiempo máximo de exposición al sol (fototipo III)",
+      "en": "Maximum sun exposure time (skin type III)",
+      "guc": ""
+    },
+    "c.humidex": {
+      "es": "Humidex",
+      "en": "Humidex",
+      "guc": ""
+    },
+    "c.disconfort-termico-de-thom": {
+      "es": "Disconfort térmico de Thom",
+      "en": "Thom discomfort index",
+      "guc": ""
+    },
+    "c.indice-meteorologico-de-incendios-fwi": {
+      "es": "Índice meteorológico de incendios (FWI)",
+      "en": "Fire Weather Index (FWI)",
+      "guc": ""
+    },
+    "c.elevacion-del-terreno": {
+      "es": "Elevación del terreno",
+      "en": "Terrain elevation",
+      "guc": ""
+    },
+    "c.tiempo": {
+      "es": "Tiempo",
+      "en": "Weather",
+      "guc": ""
+    },
+    "c.territorio": {
+      "es": "Territorio",
+      "en": "Terrain",
+      "guc": ""
+    },
+    "c.temperatura": {
+      "es": "Temperatura",
+      "en": "Temperature",
+      "guc": ""
+    },
+    "c.humedad": {
+      "es": "Humedad",
+      "en": "Humidity",
+      "guc": ""
+    },
+    "c.viento": {
+      "es": "Viento",
+      "en": "Wind",
+      "guc": ""
+    },
+    "c.lluvia": {
+      "es": "Lluvia",
+      "en": "Rain",
+      "guc": ""
+    },
+    "c.lluvia-acumulada": {
+      "es": "Lluvia acumulada",
+      "en": "Accumulated rain",
+      "guc": ""
+    },
+    "c.presion": {
+      "es": "Presión",
+      "en": "Pressure",
+      "guc": ""
+    },
+    "c.radiacion-solar": {
+      "es": "Radiación solar",
+      "en": "Solar radiation",
+      "guc": ""
+    },
+    "c.exposicion-al-sol": {
+      "es": "Exposición al sol",
+      "en": "Sun exposure",
+      "guc": ""
+    },
+    "c.disconfort-thom": {
+      "es": "Disconfort (Thom)",
+      "en": "Discomfort (Thom)",
+      "guc": ""
+    },
+    "c.sin-riesgo": {
+      "es": "Sin riesgo",
+      "en": "No risk",
+      "guc": ""
+    },
+    "c.precaucion": {
+      "es": "Precaución",
+      "en": "Caution",
+      "guc": ""
+    },
+    "c.precaucion-extrema": {
+      "es": "Precaución extrema",
+      "en": "Extreme caution",
+      "guc": ""
+    },
+    "c.peligro": {
+      "es": "Peligro",
+      "en": "Danger",
+      "guc": ""
+    },
+    "c.peligro-extremo": {
+      "es": "Peligro extremo",
+      "en": "Extreme danger",
+      "guc": ""
+    },
+    "c.sin-incomodidad": {
+      "es": "Sin incomodidad",
+      "en": "No discomfort",
+      "guc": ""
+    },
+    "c.algo-de-incomodidad": {
+      "es": "Algo de incomodidad",
+      "en": "Some discomfort",
+      "guc": ""
+    },
+    "c.gran-incomodidad": {
+      "es": "Gran incomodidad",
+      "en": "Great discomfort",
+      "guc": ""
+    },
+    "c.peligroso": {
+      "es": "Peligroso",
+      "en": "Dangerous",
+      "guc": ""
+    },
+    "c.golpe-de-calor-inminente": {
+      "es": "Golpe de calor inminente",
+      "en": "Heat stroke imminent",
+      "guc": ""
+    },
+    "c.sin-disconfort": {
+      "es": "Sin disconfort",
+      "en": "No discomfort",
+      "guc": ""
+    },
+    "c.menos-de-la-mitad-siente-disconfort": {
+      "es": "Menos de la mitad siente disconfort",
+      "en": "Under half feel discomfort",
+      "guc": ""
+    },
+    "c.mas-de-la-mitad-siente-disconfort": {
+      "es": "Más de la mitad siente disconfort",
+      "en": "Over half feel discomfort",
+      "guc": ""
+    },
+    "c.la-mayoria-siente-disconfort": {
+      "es": "La mayoría siente disconfort",
+      "en": "Most feel discomfort",
+      "guc": ""
+    },
+    "c.estres-termico-severo": {
+      "es": "Estrés térmico severo",
+      "en": "Severe heat stress",
+      "guc": ""
+    },
+    "c.emergencia-medica": {
+      "es": "Emergencia médica",
+      "en": "Medical emergency",
+      "guc": ""
+    },
+    "c.bajo": {
+      "es": "Bajo",
+      "en": "Low",
+      "guc": ""
+    },
+    "c.moderado": {
+      "es": "Moderado",
+      "en": "Moderate",
+      "guc": ""
+    },
+    "c.alto": {
+      "es": "Alto",
+      "en": "High",
+      "guc": ""
+    },
+    "c.muy-alto": {
+      "es": "Muy alto",
+      "en": "Very high",
+      "guc": ""
+    },
+    "c.extremo": {
+      "es": "Extremo",
+      "en": "Extreme",
+      "guc": ""
+    },
+    "c.sin-dato": {
+      "es": "Sin dato",
+      "en": "No data",
+      "guc": ""
+    },
+    "c.despejado": {
+      "es": "Despejado",
+      "en": "Clear",
+      "guc": ""
+    },
+    "c.mayormente-despejado": {
+      "es": "Mayormente despejado",
+      "en": "Mostly clear",
+      "guc": ""
+    },
+    "c.parcialmente-nublado": {
+      "es": "Parcialmente nublado",
+      "en": "Partly cloudy",
+      "guc": ""
+    },
+    "c.nublado": {
+      "es": "Nublado",
+      "en": "Overcast",
+      "guc": ""
+    },
+    "c.niebla": {
+      "es": "Niebla",
+      "en": "Fog",
+      "guc": ""
+    },
+    "c.niebla-con-escarcha": {
+      "es": "Niebla con escarcha",
+      "en": "Freezing fog",
+      "guc": ""
+    },
+    "c.llovizna-ligera": {
+      "es": "Llovizna ligera",
+      "en": "Light drizzle",
+      "guc": ""
+    },
+    "c.llovizna": {
+      "es": "Llovizna",
+      "en": "Drizzle",
+      "guc": ""
+    },
+    "c.llovizna-intensa": {
+      "es": "Llovizna intensa",
+      "en": "Heavy drizzle",
+      "guc": ""
+    },
+    "c.lluvia-ligera": {
+      "es": "Lluvia ligera",
+      "en": "Light rain",
+      "guc": ""
+    },
+    "c.lluvia-fuerte": {
+      "es": "Lluvia fuerte",
+      "en": "Heavy rain",
+      "guc": ""
+    },
+    "c.chubascos-ligeros": {
+      "es": "Chubascos ligeros",
+      "en": "Light showers",
+      "guc": ""
+    },
+    "c.chubascos": {
+      "es": "Chubascos",
+      "en": "Showers",
+      "guc": ""
+    },
+    "c.chubascos-fuertes": {
+      "es": "Chubascos fuertes",
+      "en": "Heavy showers",
+      "guc": ""
+    },
+    "c.tormenta-electrica": {
+      "es": "Tormenta eléctrica",
+      "en": "Thunderstorm",
+      "guc": ""
+    },
+    "c.tormenta-con-granizo": {
+      "es": "Tormenta con granizo",
+      "en": "Thunderstorm with hail",
+      "guc": ""
+    },
+    "c.sede-principal-costa": {
+      "es": "Sede principal · costa",
+      "en": "Main campus · coast",
+      "guc": ""
+    },
+    "c.sede-maicao-frontera": {
+      "es": "Sede Maicao · frontera",
+      "en": "Maicao campus · border",
+      "guc": ""
+    },
+    "c.media-guajira": {
+      "es": "Media Guajira",
+      "en": "Middle Guajira",
+      "guc": ""
+    },
+    "c.costa-salinas": {
+      "es": "Costa · salinas",
+      "en": "Coast · salt flats",
+      "guc": ""
+    },
+    "c.alta-guajira": {
+      "es": "Alta Guajira",
+      "en": "Upper Guajira",
+      "guc": ""
+    },
+    "c.zona-minera": {
+      "es": "Zona minera",
+      "en": "Mining area",
+      "guc": ""
+    },
+    "c.sede-fonseca-sur": {
+      "es": "Sede Fonseca · sur",
+      "en": "Fonseca campus · south",
+      "guc": ""
+    },
+    "c.sede-villanueva-sur": {
+      "es": "Sede Villanueva · sur",
+      "en": "Villanueva campus · south",
+      "guc": ""
+    },
+    "c.todas": {
+      "es": "Todas",
+      "en": "All",
+      "guc": ""
+    },
+    "c.modelacion": {
+      "es": "Modelación",
+      "en": "Modelling",
+      "guc": ""
+    },
+    "c.salud": {
+      "es": "Salud",
+      "en": "Health",
+      "guc": ""
+    },
+    "c.eventos-y-satelite": {
+      "es": "Eventos y satélite",
+      "en": "Events and satellite",
+      "guc": ""
+    },
+    "c.buena": {
+      "es": "Buena",
+      "en": "Good",
+      "guc": ""
+    },
+    "c.moderada": {
+      "es": "Moderada",
+      "en": "Moderate",
+      "guc": ""
+    },
+    "c.danina-a-grupos-sensibles": {
+      "es": "Dañina a grupos sensibles",
+      "en": "Unhealthy for sensitive groups",
+      "guc": ""
+    },
+    "c.danina": {
+      "es": "Dañina",
+      "en": "Unhealthy",
+      "guc": ""
+    },
+    "c.muy-danina": {
+      "es": "Muy dañina",
+      "en": "Very unhealthy",
+      "guc": ""
+    },
+    "c.peligrosa": {
+      "es": "Peligrosa",
+      "en": "Hazardous",
+      "guc": ""
+    },
+    "c.indice-de-calidad-del-aire-escala": {
+      "es": "Índice de calidad del aire (escala EPA de EE. UU.)",
+      "en": "Air quality index (US EPA scale)",
+      "guc": ""
+    },
+    "c.temperatura-ahora": {
+      "es": "Temperatura ahora",
+      "en": "Temperature now",
+      "guc": ""
+    },
+    "c.viento-ahora": {
+      "es": "Viento ahora",
+      "en": "Wind now",
+      "guc": ""
+    },
+    "c.pm25-aqi-ahora": {
+      "es": "PM2.5 (AQI) ahora",
+      "en": "PM2.5 (AQI) now",
+      "guc": ""
+    },
+    "c.pm10-aqi-ahora": {
+      "es": "PM10 (AQI) ahora",
+      "en": "PM10 (AQI) now",
+      "guc": ""
+    },
+    "c.ampliar-mapa": {
+      "es": "Ampliar mapa",
+      "en": "Expand map",
+      "guc": ""
+    },
+    "c.cargando-datos": {
+      "es": "Cargando datos…",
+      "en": "Loading data…",
+      "guc": ""
+    },
+    "c.ver-pronostico-horario": {
+      "es": "Ver pronóstico horario →",
+      "en": "See hourly forecast →",
+      "guc": ""
+    },
+    "c.sede-uniguajira": {
+      "es": "Sede Uniguajira",
+      "en": "Uniguajira campus",
+      "guc": ""
+    },
+    "c.punto-meteorologico": {
+      "es": "Punto meteorológico",
+      "en": "Weather point",
+      "guc": ""
+    },
+    "c.zona-minera-calidad-del-aire": {
+      "es": "Zona minera · calidad del aire",
+      "en": "Mining area · air quality",
+      "guc": ""
+    },
+    "c.oscuro": {
+      "es": "Oscuro",
+      "en": "Dark",
+      "guc": ""
+    },
+    "c.claro": {
+      "es": "Claro",
+      "en": "Light",
+      "guc": ""
+    },
+    "c.presion-2": {
+      "es": "Presión ",
+      "en": "Pressure",
+      "guc": ""
+    },
+    "c.area-de-estudio-principal-de-las": {
+      "es": "Área de estudio principal de las campañas de PM10 del grupo GISA.",
+      "en": "Main study area of the GISA group's PM10 campaigns.",
+      "guc": ""
+    },
+    "c.municipio-del-area-de-influencia-minera": {
+      "es": "Municipio del área de influencia minera.",
+      "en": "Municipality in the mining area of influence.",
+      "guc": ""
+    },
+    "c.mina-de-carbon-a-cielo-abierto": {
+      "es": "Mina de carbón a cielo abierto (Cerrejón)",
+      "en": "Open-pit coal mine (Cerrejón)",
+      "guc": ""
+    },
+    "c.mar-caribe": {
+      "es": "Mar Caribe",
+      "en": "Caribbean Sea",
+      "guc": ""
+    },
+    "c.golfo-de": {
+      "es": "Golfo de",
+      "en": "Gulf of",
+      "guc": ""
+    },
+    "c.sierra-nevada": {
+      "es": "Sierra Nevada",
+      "en": "Sierra Nevada",
+      "guc": ""
+    },
+    "c.cabo-de-la-vela": {
+      "es": "Cabo de la Vela",
+      "en": "Cabo de la Vela",
+      "guc": ""
+    },
+    "c.punta-gallinas": {
+      "es": "Punta Gallinas",
+      "en": "Punta Gallinas",
       "guc": ""
     }
-  }
+  },
+  "_info": "Traducción al wayuunaiki de la página. Cada texto tiene su versión en español (es) e inglés (en). Complete el campo 'guc' con la traducción hecha por hablantes de la lengua; los campos vacíos se muestran en español. No use traductores automáticos."
 }

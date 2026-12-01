@@ -1,0 +1,44 @@
+{
+ "generated": "2026-11-30T22:11-05:00",
+ "modelo": "Media multimodelo (ECMWF IFS 9 km, DWD ICON, Météo-France ARPEGE, GEM (Canadá)); índice UV: NOAA GFS, vía Open-Meteo",
+ "licencia": "CC BY 4.0 (datos Open-Meteo/ECMWF/DWD/Météo-France/ECCC/NOAA); productos GISA-Uniguajira",
+ "formato": "CSV UTF-8 con BOM, separador coma, punto decimal, hora local de Colombia (UTC−5)",
+ "files": [
+  {
+   "file": "municipios_horario.csv",
+   "titulo_es": "Pronóstico hora a hora por municipio",
+   "titulo_en": "Hourly forecast by municipality",
+   "descripcion_es": "Cabeceras de los 15 municipios, desde 24 h antes de la corrida hasta 3 días adelante: variables meteorológicas e índices.",
+   "descripcion_en": "Town centres of the 15 municipalities, from 24 h before the run to 3 days ahead: weather variables and indices.",
+   "bytes": 125321,
+   "filas": 1110
+  },
+  {
+   "file": "municipios_diario.csv",
+   "titulo_es": "Resumen diario por municipio",
+   "titulo_en": "Daily summary by municipality",
+   "descripcion_es": "Máximas, mínimas, acumulados e índices de cada día completo, con el índice de incendios FWI y sus componentes.",
+   "descripcion_en": "Daily highs, lows, totals and indices for each full day, with the FWI fire index and its components.",
+   "bytes": 4887,
+   "filas": 45
+  },
+  {
+   "file": "alertas.csv",
+   "titulo_es": "Alertas comunitarias",
+   "titulo_en": "Community alerts",
+   "descripcion_es": "Alertas de hoy, mañana y pasado mañana por municipio (nivel 1 aviso, 2 alerta, 3 peligro).",
+   "descripcion_en": "Alerts for today, tomorrow and the day after by municipality (level 1 advisory, 2 warning, 3 danger).",
+   "bytes": 13297,
+   "filas": 153
+  },
+  {
+   "file": "malla_1km.csv.gz",
+   "titulo_es": "Malla de 1 km (cada 3 horas)",
+   "titulo_en": "1 km grid (every 3 hours)",
+   "descripcion_es": "Las 21.483 celdas de 1 km de La Guajira para las próximas 48 h. cada 3 h. Archivo comprimido (gzip).",
+   "descripcion_en": "All 21,483 1 km cells in La Guajira for the next 48 h, every 3 h. Compressed file (gzip).",
+   "bytes": 3974349,
+   "filas": 343728
+  }
+ ]
+}

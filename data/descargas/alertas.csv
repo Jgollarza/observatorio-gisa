@@ -1,0 +1,154 @@
+﻿fecha,nivel,variable,alerta,municipio,valor,unidad,horas
+2026-11-30,3,fwi,Riesgo extremo de incendios forestales,Uribia,33.6,,
+2026-11-30,3,fwi,Riesgo extremo de incendios forestales,Manaure,32.3,,
+2026-11-30,2,heat_index,Precaución extrema por calor,La Jagua del Pilar,39.8,°C,8:00 a. m. a 8:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Dibulla,39.2,°C,12:00 a. m. a 9:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Riohacha,39.0,°C,7:00 a. m. a 8:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Barrancas,39.0,°C,8:00 a. m. a 7:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Manaure,39.0,°C,7:00 a. m. a 8:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Fonseca,38.8,°C,8:00 a. m. a 7:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,San Juan del Cesar,38.8,°C,8:00 a. m. a 7:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Uribia,38.7,°C,8:00 a. m. a 7:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Distracción,38.5,°C,8:00 a. m. a 6:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Urumita,38.5,°C,8:00 a. m. a 7:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Villanueva,38.4,°C,8:00 a. m. a 7:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,El Molino,38.3,°C,9:00 a. m. a 7:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Hatonuevo,37.9,°C,9:00 a. m. a 6:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Albania,37.8,°C,8:00 a. m. a 6:00 p. m.
+2026-11-30,2,heat_index,Precaución extrema por calor,Maicao,37.3,°C,7:00 a. m. a 7:00 p. m.
+2026-11-30,2,uv,Radiación UV muy alta,El Molino,8.0,,12:00 p. m. a 12:00 p. m.
+2026-11-30,2,uv,Radiación UV muy alta,La Jagua del Pilar,8.0,,12:00 p. m. a 12:00 p. m.
+2026-11-30,2,uv,Radiación UV muy alta,Urumita,8.0,,12:00 p. m. a 12:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,La Jagua del Pilar,44.6,,9:00 a. m. a 7:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Dibulla,44.4,,8:00 a. m. a 7:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Riohacha,44.0,,8:00 a. m. a 6:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Barrancas,44.0,,9:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Manaure,43.9,,8:00 a. m. a 6:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Fonseca,43.8,,9:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,San Juan del Cesar,43.8,,9:00 a. m. a 6:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Distracción,43.6,,9:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Uribia,43.6,,8:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Urumita,43.6,,9:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Villanueva,43.5,,9:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,El Molino,43.4,,9:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Albania,43.2,,8:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Hatonuevo,43.2,,9:00 a. m. a 5:00 p. m.
+2026-11-30,2,humidex,Humidex: gran incomodidad,Maicao,42.8,,8:00 a. m. a 5:00 p. m.
+2026-11-30,2,thom,Estrés térmico severo (Thom),La Jagua del Pilar,29.1,°C,12:00 p. m. a 12:00 p. m.
+2026-11-30,2,fwi,Riesgo muy alto de incendios forestales,Riohacha,24.5,,
+2026-11-30,1,uv,Radiación UV alta,Albania,7.0,,11:00 a. m. a 2:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Manaure,7.0,,10:00 a. m. a 2:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,San Juan del Cesar,7.0,,10:00 a. m. a 2:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Uribia,7.0,,10:00 a. m. a 2:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Villanueva,7.0,,10:00 a. m. a 2:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Riohacha,6.0,,2:00 p. m. a 2:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Barrancas,6.0,,11:00 a. m. a 1:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Dibulla,6.0,,11:00 a. m. a 11:00 a. m.
+2026-11-30,1,uv,Radiación UV alta,Distracción,6.0,,11:00 a. m. a 1:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Fonseca,6.0,,11:00 a. m. a 1:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Hatonuevo,6.0,,11:00 a. m. a 1:00 p. m.
+2026-11-30,1,uv,Radiación UV alta,Maicao,6.0,,12:00 p. m. a 2:00 p. m.
+2026-11-30,1,gusts,Ráfagas fuertes (Beaufort 7),Uribia,57.0,km/h,8:00 a. m. a 2:00 p. m.
+2026-11-30,1,gusts,Ráfagas fuertes (Beaufort 7),Manaure,55.1,km/h,9:00 a. m. a 2:00 p. m.
+2026-11-30,1,gusts,Ráfagas fuertes (Beaufort 7),Riohacha,53.1,km/h,9:00 a. m. a 1:00 p. m.
+2026-11-30,1,gusts,Ráfagas fuertes (Beaufort 7),Maicao,53.1,km/h,9:00 a. m. a 12:00 p. m.
+2026-12-01,3,fwi,Riesgo extremo de incendios forestales,Uribia,32.9,,
+2026-12-01,3,fwi,Riesgo extremo de incendios forestales,Manaure,32.3,,
+2026-12-01,2,heat_index,Precaución extrema por calor,Dibulla,37.8,°C,8:00 a. m. a 7:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,La Jagua del Pilar,37.4,°C,9:00 a. m. a 7:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Manaure,37.4,°C,8:00 a. m. a 7:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Uribia,37.0,°C,8:00 a. m. a 6:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Barrancas,36.8,°C,9:00 a. m. a 6:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Riohacha,36.7,°C,8:00 a. m. a 7:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,San Juan del Cesar,36.6,°C,9:00 a. m. a 6:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,El Molino,36.4,°C,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Fonseca,36.4,°C,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Urumita,36.4,°C,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Villanueva,36.4,°C,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Albania,36.3,°C,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Distracción,36.0,°C,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Hatonuevo,36.0,°C,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,heat_index,Precaución extrema por calor,Maicao,35.7,°C,8:00 a. m. a 5:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Dibulla,43.1,,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,La Jagua del Pilar,42.5,,10:00 a. m. a 5:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Manaure,42.3,,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Barrancas,42.1,,10:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Riohacha,42.0,,9:00 a. m. a 5:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Uribia,42.0,,9:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Albania,41.8,,10:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,San Juan del Cesar,41.8,,11:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Fonseca,41.7,,10:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,El Molino,41.6,,11:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Urumita,41.6,,11:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Villanueva,41.6,,11:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Hatonuevo,41.5,,11:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Distracción,41.4,,11:00 a. m. a 4:00 p. m.
+2026-12-01,2,humidex,Humidex: gran incomodidad,Maicao,41.2,,10:00 a. m. a 4:00 p. m.
+2026-12-01,2,fwi,Riesgo muy alto de incendios forestales,Riohacha,24.1,,
+2026-12-01,1,uv,Radiación UV alta,Riohacha,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Albania,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Barrancas,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Dibulla,7.0,,11:00 a. m. a 2:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Distracción,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Fonseca,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,La Jagua del Pilar,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Maicao,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Manaure,7.0,,11:00 a. m. a 2:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,San Juan del Cesar,7.0,,11:00 a. m. a 2:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Uribia,7.0,,11:00 a. m. a 2:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Urumita,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,El Molino,6.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Hatonuevo,6.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,uv,Radiación UV alta,Villanueva,6.0,,11:00 a. m. a 1:00 p. m.
+2026-12-01,1,gusts,Ráfagas fuertes (Beaufort 7),Uribia,54.5,km/h,9:00 a. m. a 2:00 p. m.
+2026-12-01,1,gusts,Ráfagas fuertes (Beaufort 7),Manaure,52.7,km/h,10:00 a. m. a 2:00 p. m.
+2026-12-01,1,gusts,Ráfagas fuertes (Beaufort 7),Maicao,51.6,km/h,9:00 a. m. a 11:00 a. m.
+2026-12-01,1,gusts,Ráfagas fuertes (Beaufort 7),Riohacha,50.9,km/h,10:00 a. m. a 12:00 p. m.
+2026-12-02,3,fwi,Riesgo extremo de incendios forestales,Uribia,31.6,,
+2026-12-02,3,fwi,Riesgo extremo de incendios forestales,Manaure,30.9,,
+2026-12-02,2,heat_index,Precaución extrema por calor,La Jagua del Pilar,38.6,°C,9:00 a. m. a 7:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Manaure,38.3,°C,8:00 a. m. a 9:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Dibulla,38.2,°C,9:00 a. m. a 9:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Riohacha,38.0,°C,8:00 a. m. a 8:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Uribia,38.0,°C,8:00 a. m. a 7:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Barrancas,37.8,°C,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,San Juan del Cesar,37.6,°C,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Fonseca,37.4,°C,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Urumita,37.3,°C,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Villanueva,37.3,°C,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,El Molino,37.2,°C,9:00 a. m. a 5:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Albania,37.1,°C,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Distracción,37.0,°C,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Hatonuevo,36.8,°C,9:00 a. m. a 5:00 p. m.
+2026-12-02,2,heat_index,Precaución extrema por calor,Maicao,36.5,°C,8:00 a. m. a 6:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,La Jagua del Pilar,43.6,,10:00 a. m. a 5:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Dibulla,43.4,,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Manaure,43.2,,9:00 a. m. a 5:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Riohacha,43.1,,9:00 a. m. a 6:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Barrancas,42.9,,10:00 a. m. a 5:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Uribia,42.9,,9:00 a. m. a 5:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Fonseca,42.6,,10:00 a. m. a 5:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,San Juan del Cesar,42.6,,10:00 a. m. a 5:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Albania,42.5,,10:00 a. m. a 4:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Urumita,42.5,,11:00 a. m. a 4:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,El Molino,42.4,,11:00 a. m. a 4:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Villanueva,42.4,,11:00 a. m. a 4:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Distracción,42.3,,11:00 a. m. a 4:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Hatonuevo,42.2,,11:00 a. m. a 4:00 p. m.
+2026-12-02,2,humidex,Humidex: gran incomodidad,Maicao,42.0,,10:00 a. m. a 5:00 p. m.
+2026-12-02,2,fwi,Riesgo muy alto de incendios forestales,Riohacha,23.2,,
+2026-12-02,1,uv,Radiación UV alta,Riohacha,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Albania,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Dibulla,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Maicao,7.0,,11:00 a. m. a 1:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Barrancas,6.0,,11:00 a. m. a 12:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Distracción,6.0,,11:00 a. m. a 12:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,El Molino,6.0,,11:00 a. m. a 11:00 a. m.
+2026-12-02,1,uv,Radiación UV alta,Fonseca,6.0,,11:00 a. m. a 12:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Hatonuevo,6.0,,11:00 a. m. a 1:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,La Jagua del Pilar,6.0,,12:00 p. m. a 12:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Manaure,6.0,,11:00 a. m. a 1:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,San Juan del Cesar,6.0,,11:00 a. m. a 12:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Uribia,6.0,,11:00 a. m. a 1:00 p. m.
+2026-12-02,1,uv,Radiación UV alta,Urumita,6.0,,12:00 p. m. a 12:00 p. m.
+2026-12-02,1,gusts,Ráfagas fuertes (Beaufort 7),Uribia,51.0,km/h,10:00 a. m. a 12:00 p. m.

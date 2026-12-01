@@ -8,6 +8,7 @@
   <meta name="description" content="Pronóstico del tiempo a 1 km, alertas comunitarias y calidad del aire de La Guajira. Grupo de Investigación GISA, Universidad de La Guajira.">
   <meta name="theme-color" content="#0a1418">
   <link rel="icon" href="assets/icons/partly-cloudy-day.svg" type="image/svg+xml">
+  <script src="diseno/opcion-c/js/idioma.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,19 +25,26 @@
     <span class="brand__text"><strong>Observatorio Atmosférico</strong><small>La Guajira · Uniguajira · GISA</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="Principal">
-    <a href="#mapas" data-i18n="nav.mapas">Mapas 1 km</a>
-    <a href="#alertas" data-i18n="nav.alertas">Alertas</a>
-    <a href="#municipios" data-i18n="nav.municipios">Municipios</a>
-    <a href="#condiciones" data-i18n="nav.condiciones">Condiciones</a>
-    <a href="#aire" data-i18n="nav.aire">Calidad del aire</a>
-    <a href="#investigacion" data-i18n="nav.investigacion">Investigación</a>
-    <a href="#academia" data-i18n="nav.academia">Ciencia y Academia</a>
-    <a href="#equipo" data-i18n="nav.director">Director</a>
+    <a href="#mapas">Mapas 1 km</a>
+    <a href="#alertas">Alertas</a>
+    <a href="#municipios">Municipios</a>
+    <a href="#noticias">Noticias</a>
+    <a href="#condiciones">Condiciones</a>
+    <a href="#aire">Calidad del aire</a>
+    <a href="#datos">Datos</a>
+    <a href="#investigacion">Investigación</a>
+    <a href="#academia">Ciencia y Academia</a>
+    <a href="#equipo">Equipo</a>
   </nav>
   <div class="lang" role="group" aria-label="Idioma">
-    <button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button>
+    <button type="button" data-lang="es" class="is-active" aria-pressed="true" title="Español">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
     <button type="button" data-lang="guc" aria-pressed="false" title="Wayuunaiki">WAY</button>
   </div>
+  <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
   <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
@@ -128,6 +136,23 @@
     </aside>
   </section>
 
+  <!-- ===== RESUMEN DEL PRONÓSTICO DEL DÍA ===== -->
+  <section class="daily-band" id="resumen" aria-labelledby="dsTitle">
+    <div class="wrap">
+      <article class="ds" id="dailySummary" hidden>
+        <div class="ds__head">
+          <p class="eyebrow">Resumen automático a partir del modelo</p>
+          <h2 class="ds__title" id="dsTitle"></h2>
+          <p class="ds__when"></p>
+        </div>
+        <div class="ds__body">
+          <p class="ds__text"></p>
+          <ul class="ds__points"></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ===== EVENTOS Y ALERTAS COMUNITARIAS ===== -->
   <section id="alertas" class="sec">
     <div class="wrap">
@@ -194,6 +219,26 @@
         </figure>
       </div>
       <p class="source-note" id="munSource"></p>
+    </div>
+  </section>
+
+  <!-- ===== NOTICIAS ===== -->
+  <section id="noticias" class="sec">
+    <div class="wrap">
+      <header class="sec__head sec__head--row">
+        <div>
+          <p class="eyebrow">Grupo de Investigación GISA · cada semana</p>
+          <h2>Noticias</h2>
+          <p class="sec__sub">Noticias y artículos de investigación escritos por los profesores del grupo sobre el clima, el ambiente y la atmósfera de La Guajira.</p>
+        </div>
+        <div class="filters" id="newsFilters" role="group" aria-label="Filtrar noticias">
+          <button type="button" class="chip is-active" data-f="all" aria-pressed="true">Todo</button>
+          <button type="button" class="chip" data-f="news" aria-pressed="false">Noticias</button>
+          <button type="button" class="chip" data-f="research" aria-pressed="false">Artículos de investigación</button>
+        </div>
+      </header>
+      <div class="news-list" id="newsList"><p class="muted">Cargando noticias…</p></div>
+      <p class="source-note"><a id="newsFormLink" href="#" target="_blank" rel="noopener" hidden>¿Es profesor del grupo? Publique una noticia</a></p>
     </div>
   </section>
 
@@ -288,6 +333,23 @@
     </div>
   </section>
 
+  <!-- ===== DESCARGA DE DATOS ===== -->
+  <section id="datos" class="sec sec--alt">
+    <div class="wrap">
+      <header class="sec__head">
+        <p class="eyebrow">Datos abiertos</p>
+        <h2>Descarga de datos</h2>
+        <p class="sec__sub">Los cálculos de cada corrida del modelo GISA en archivos que se abren en Excel, R o Python: series horarias por municipio, resumen diario, índices y la malla de 1 km.</p>
+      </header>
+      <div class="dl-list" id="dlList"><p class="muted">Cargando…</p></div>
+      <div class="dl-notes">
+        <p><b>Licencia.</b> <span id="dlLicense">Datos abiertos con fines académicos, licencia CC BY 4.0.</span></p>
+        <p><b>Cómo citar.</b> <span id="dlCite">GISA-Uniguajira, Observatorio Atmosférico de La Guajira, modelo de 1 km, fecha de la corrida.</span></p>
+        <p class="muted small">Son estimaciones de un modelo académico y no sustituyen los datos oficiales del IDEAM.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== CLIMA REGIONAL ===== -->
   <section id="clima" class="sec sec--relief">
     <div class="sec__relief" aria-hidden="true"></div>
@@ -350,8 +412,17 @@
         </div>
         <div class="filters" id="pubFilters" role="group" aria-label="Filtrar por tema"></div>
       </header>
+      <div class="pub-tools" id="pubTools" hidden>
+        <label class="field field--search" for="pubSearch"><span>Buscar</span>
+          <input type="search" id="pubSearch" placeholder="Título, revista, autor o año" autocomplete="off">
+        </label>
+      </div>
+      <div class="pub-links">
+        <a class="btn btn--ghost" id="scholarBtn" href="#" target="_blank" rel="noopener" hidden>Ver perfil en Google Scholar</a>
+        <a class="btn btn--ghost" id="orcidBtn" href="#" target="_blank" rel="noopener" hidden>Ver perfil en ORCID</a>
+      </div>
       <ol class="pubs" id="pubList"></ol>
-      <p class="source-note">Lista preliminar, compilada de bases públicas. Debe validarse con el Dr. Arregocés (autoría completa, DOI y publicaciones faltantes).</p>
+      <p class="source-note" id="pubSource">Lista preliminar, compilada de bases públicas. Debe validarse con el Dr. Arregocés (autoría completa, DOI y publicaciones faltantes).</p>
     </div>
   </section>
 
@@ -359,9 +430,10 @@
   <section id="equipo" class="sec">
     <div class="wrap">
       <header class="sec__head">
-        <p class="eyebrow">Dirección</p>
-        <h2>Director del proyecto</h2>
+        <p class="eyebrow">Grupo de Investigación GISA</p>
+        <h2>Equipo del proyecto</h2>
       </header>
+      <div class="team">
       <article class="director">
         <div class="director__avatar" aria-hidden="true">HA</div>
         <div class="director__body">
@@ -373,6 +445,19 @@
           </ul>
         </div>
       </article>
+      <article class="director director--colab">
+        <div class="director__avatar" aria-hidden="true">RR</div>
+        <div class="director__body">
+          <h3>Roberto Rojano Alvarado</h3>
+          <p class="director__role">Colaborador del proyecto · Grupo de Investigación GISA</p>
+          <p>Profesor asociado de la Facultad de Ingeniería de la Universidad de La Guajira y magíster en Ingeniería Ambiental. Coautor de los estudios del grupo sobre material particulado, iones solubles e incendios forestales en el Caribe colombiano.</p>
+          <ul class="tags">
+            <li>Material particulado</li><li>Calidad del aire</li><li>Ingeniería ambiental</li>
+          </ul>
+          <p class="director__link"><a href="https://orcid.org/0000-0002-2380-4840" target="_blank" rel="noopener">Perfil ORCID</a></p>
+        </div>
+      </article>
+      </div>
     </div>
   </section>
 
@@ -386,6 +471,8 @@
       <p>Grupo de Investigación GISA · Programa de Ingeniería Ambiental · Facultad de Ingeniería</p>
       <p>Director del proyecto: Dr. Heli A. Arregocés</p>
       <p>Km 3+354 vía Riohacha–Maicao, Riohacha, La Guajira, Colombia</p>
+      <p><span id="contactMail" hidden></span></p>
+      <p><a id="statsLink" href="#" target="_blank" rel="noopener" hidden>Estadísticas de visitas</a></p>
     </div>
     <div>
       <strong>Fuentes de datos y créditos</strong>
@@ -402,7 +489,7 @@
 <script src="diseno/opcion-c/js/estaciones.js"></script>
 <script src="diseno/opcion-c/js/app.js"></script>
 <script src="diseno/opcion-c/js/modelo.js"></script>
-<script src="js/i18n.js"></script>
+<script src="diseno/opcion-c/js/contenido.js"></script>
 <script src="diseno/opcion-c/js/ui.js"></script>
 </body>
 </html>
