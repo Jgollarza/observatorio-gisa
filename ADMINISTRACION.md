@@ -35,20 +35,20 @@ Casi todo el contenido editable está en archivos de texto dentro de la carpeta 
 
 1. Entre a github.com con la cuenta del observatorio y abra el repositorio.
 2. Navegue hasta el archivo (por ejemplo `data` → `academia.json`).
-3. Pulse el ícono del **lápiz** (*Edit this file*), arriba a la derecha.
+3. Pulse el ícono del **lápiz** («Edit this file»), arriba a la derecha.
 4. Haga el cambio. Respete las comillas `"`, las comas `,` y las llaves `{ }`: si falta una, el archivo queda dañado.
 5. Pulse **Commit changes…**, escriba una frase corta que describa el cambio y confirme con **Commit changes**.
 6. En uno o dos minutos el cambio se ve en la página.
 
 **Si algo sale mal.** En el archivo, pulse **History**, abra la versión anterior que estaba bien, copie su contenido y vuelva a pegarlo con el lápiz. GitHub guarda todas las versiones, así que nunca se pierde nada.
 
-**Para comprobar que el archivo está bien escrito** antes de guardarlo, puede pegar el contenido en [jsonlint.com](https://jsonlint.com) y pulsar *Validate JSON*.
+**Para comprobar que el archivo está bien escrito** antes de guardarlo, puede pegar el contenido en [jsonlint.com](https://jsonlint.com) y pulsar «Validate JSON».
 
 ## 4. Tareas frecuentes
 
 ### 4.1 Artículo de la semana (sección Ciencia y Academia)
 
-**Forma normal: desde la hoja del formulario, sin entrar a GitHub.** Cualquier profesor envía su artículo por el mismo Formulario de Google de las noticias, eligiendo *Artículo de investigación*. Para destacarlo, el director marca la casilla (o escribe **Sí**) en la columna **Artículo de la semana** de esa fila. En la siguiente actualización, máximo en 6 horas:
+**Forma normal: desde la hoja del formulario, sin entrar a GitHub.** Cualquier profesor envía su artículo por el mismo Formulario de Google de las noticias, eligiendo «Artículo de investigación». Para destacarlo, el director marca la casilla (o escribe **Sí**) en la columna **Artículo de la semana** de esa fila. En la siguiente actualización, máximo en 6 horas:
 
 - El artículo aparece como **Artículo de la semana**, con la semana en curso (de lunes a domingo).
 - El artículo destacado anterior pasa a la lista de **semanas anteriores**.
