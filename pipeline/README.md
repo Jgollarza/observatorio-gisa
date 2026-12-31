@@ -114,9 +114,10 @@ Funciona así:
 1. Cada autor llena un **Formulario de Google** con su noticia.
 2. Las respuestas llegan a una **hoja de cálculo**.
 3. El director revisa cada respuesta y escribe **Sí** en la columna **Publicar** de las que aprueba.
-4. En la siguiente actualización automática del sitio (4 veces al día), las noticias aprobadas aparecen en la página.
+4. Si un artículo debe ser el **Artículo de la semana** de la sección Ciencia y Academia, el director marca además la columna **Artículo de la semana**.
+5. En la siguiente actualización automática del sitio (4 veces al día), lo aprobado aparece en la página.
 
-Lo que no esté marcado con **Sí** nunca se publica.
+Lo que no esté marcado nunca se publica. Los profesores solo usan el formulario: no necesitan cuenta de GitHub ni acceso a la cuenta del director.
 
 ### 1. Crear el formulario (una sola vez)
 
@@ -136,15 +137,19 @@ Lo que no esté marcado con **Sí** nunca se publica.
 | 7 | **Enlace externo** | Respuesta corta | No | Dirección completa que empiece por `https://`: artículo, DOI o nota de prensa. |
 | 8 | **Imagen de portada** | Respuesta corta | No | Enlace a una imagen pública. Ver la sección 4. |
 | 9 | **Fecha de publicación** | Fecha | No | Si se deja vacía, se usa la fecha de envío. |
+| 10 | **Revista** | Respuesta corta | No | Solo para artículos: revista, volumen y página. Por ejemplo: *Acta Geophysica 74(6), 340*. |
+| 11 | **Año del artículo** | Respuesta corta | No | Solo para artículos. Por ejemplo: *2026*. |
+| 12 | **Palabras clave** | Respuesta corta | No | Solo para artículos: hasta 5, separadas por comas. Se muestran como etiquetas. |
 
 5. Pulse **Enviar** y copie el enlace del formulario. Ese enlace es el que se comparte con los profesores autorizados.
 
 ### 2. Vincular la hoja de cálculo y agregar la columna «Publicar»
 
 1. En el formulario, vaya a la pestaña **Respuestas** y pulse **Vincular con Hojas de cálculo** (el ícono verde). Elija **Crear una hoja de cálculo nueva**.
-2. Abra la hoja. Al final de las columnas, en la primera celda vacía de la fila 1, escriba **Publicar**.
-3. Opcional, para que sea más cómodo: seleccione toda esa columna y aplique **Insertar → Casilla de verificación**. Una casilla marcada también cuenta como aprobada.
-4. Para aprobar una noticia, escriba **Sí** en su fila, en la columna **Publicar**, o marque la casilla. Para quitarla de la página, borre el **Sí** o desmarque la casilla.
+2. Abra la hoja. Al final de las columnas, en las dos primeras celdas vacías de la fila 1, escriba **Publicar** y **Artículo de la semana**.
+3. Recomendado: seleccione esas dos columnas y aplique **Insertar → Casilla de verificación**. Una casilla marcada cuenta igual que escribir **Sí**.
+4. Para aprobar una noticia, marque su casilla en **Publicar**. Para quitarla de la página, desmárquela.
+5. Para destacar un artículo como **Artículo de la semana**, marque su casilla en esa columna. La semana que se muestra es la del día en que se marcó; el destacado anterior pasa a la lista de semanas anteriores. Para quitarlo, desmarque la casilla.
 
 **Correcciones.** Si hay que corregir una noticia, se puede editar directamente en la celda de la hoja: la página toma el texto que esté en la hoja.
 
@@ -177,4 +182,6 @@ Use imágenes propias o con permiso de uso, de unos 1.200 píxeles de ancho.
 - **¿Cuánto tarda en aparecer una noticia aprobada?** Hasta la siguiente actualización automática del sitio, que ocurre 4 veces al día.
 - **¿Se pueden poner negritas o enlaces dentro del texto?** No. El texto se publica limpio, para evitar problemas de formato y de seguridad. Los enlaces van en la pregunta **Enlace externo**.
 - **¿Cuántas noticias se muestran?** Las 60 más recientes aprobadas, ordenadas por fecha.
-- **¿Quién puede enviar noticias?** Quien tenga el enlace del formulario. Para restringirlo, en **Configuración → Respuestas** active **Restringir a usuarios de** la organización (cuentas @uniguajira.edu.co).
+- **¿Quién puede enviar noticias?** Quien tenga el enlace del formulario. Se recomienda restringirlo: en **Configuración → Respuestas** active **Restringir a usuarios de** la organización (cuentas @uniguajira.edu.co). Así cada envío queda asociado al correo institucional de quien lo mandó y nadie de fuera puede llenarlo.
+- **¿Los profesores pueden publicar directamente?** No. Todo envío queda en espera hasta que el director lo marca. Ningún profesor necesita la contraseña ni el correo del director.
+- **¿Cuántos artículos de la semana se muestran?** El destacado y los 8 anteriores más recientes, mezclando los del formulario y los cargados a mano en `data/academia.json`.

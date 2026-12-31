@@ -1,7 +1,9 @@
 {
-  "_instrucciones": "Cada semana: mover 'destacado' al inicio de 'anteriores' y escribir el nuevo artículo en 'destacado'. Campos: semana, titulo, autores, revista, anio, url, resumen, temas.",
+  "_instrucciones": "Lo normal es publicar el artículo de la semana desde la hoja del formulario (columna 'Artículo de la semana'). Este archivo es para cargarlo a mano si hace falta: mover 'destacado' al inicio de 'anteriores' y escribir el nuevo en 'destacado'. Campos: inicio (lunes de la semana, AAAA-MM-DD), semana, semana_en, titulo, autores, revista, anio, url, resumen, temas.",
   "destacado": {
+    "inicio": "2026-12-28",
     "semana": "28 de diciembre de 2026 al 3 de enero de 2027",
+    "semana_en": "December 28, 2026 – January 3, 2027",
     "titulo": "Impact of climate change on surface temperature projections in Colombia’s principal natural regions",
     "autores": "J. F. Muñoz, H. A. Arregocés, O. A. Durango, L. Díaz-Chávez y R. Rojano",
     "revista": "Acta Geophysica 74(6), 340",
@@ -17,7 +19,9 @@
   },
   "anteriores": [
     {
+      "inicio": "2026-11-16",
       "semana": "16 al 22 de noviembre de 2026",
+      "semana_en": "November 16–22, 2026",
       "titulo": "Characterization of water-soluble ions in PM10 over an industrial area in northern Colombia: Temporal variations and correlation with satellite data",
       "autores": "R. Rojano, H. A. Arregocés y G. Restrepo",
       "revista": "Heliyon 10(6), e28159",

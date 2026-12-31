@@ -57,7 +57,7 @@ jobs:
             # Restaura lo generado en la corrida anterior sobre los datos iniciales del repositorio
             [ -d _datos/data/model/latest ] && rm -rf data/model/latest && cp -r _datos/data/model/latest data/model/latest
             [ -d _datos/data/descargas ] && rm -rf data/descargas && cp -r _datos/data/descargas data/descargas
-            for f in noticias.json publicaciones.json; do [ -f "_datos/data/$f" ] && cp "_datos/data/$f" "data/$f"; done
+            for f in noticias.json publicaciones.json semana.json semana_estado.json; do [ -f "_datos/data/$f" ] && cp "_datos/data/$f" "data/$f"; done
             cp _datos/pipeline/cache/fwi_state_*.npz pipeline/cache/ 2>/dev/null || true
             git worktree remove --force _datos
             echo "Datos anteriores recuperados."
@@ -109,7 +109,7 @@ jobs:
           rm -rf /tmp/datos && mkdir -p /tmp/datos/data /tmp/datos/pipeline/cache
           cp -r data/model /tmp/datos/data/model
           cp -r data/descargas /tmp/datos/data/descargas
-          cp data/noticias.json data/publicaciones.json /tmp/datos/data/
+          cp data/noticias.json data/publicaciones.json data/semana.json data/semana_estado.json /tmp/datos/data/
           cp pipeline/cache/fwi_state_*.npz /tmp/datos/pipeline/cache/ 2>/dev/null || true
           rm -rf /tmp/datos/data/model/previous
           cd /tmp/datos
@@ -127,8 +127,7 @@ jobs:
           mkdir -p _site
           cp index.html _site/
           cp -r css js img assets i18n data _site/
-          [ -d diseno ] && cp -r diseno _site/   # solo en la vista temporal: redirige las direcciones viejas
-          rm -rf _site/data/model/previous
+          rm -rf _site/data/model/previous _site/data/semana_estado.json
           touch _site/.nojekyll
 
       - name: Subir el sitio

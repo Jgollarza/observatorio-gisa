@@ -48,19 +48,29 @@ Casi todo el contenido editable está en archivos de texto dentro de la carpeta 
 
 ### 4.1 Artículo de la semana (sección Ciencia y Academia)
 
-Archivo: `data/academia.json`.
+**Forma normal: desde la hoja del formulario, sin entrar a GitHub.** Cualquier profesor envía su artículo por el mismo Formulario de Google de las noticias, eligiendo *Artículo de investigación*. Para destacarlo, el director marca la casilla (o escribe **Sí**) en la columna **Artículo de la semana** de esa fila. En la siguiente actualización, máximo en 6 horas:
+
+- El artículo aparece como **Artículo de la semana**, con la semana en curso (de lunes a domingo).
+- El artículo destacado anterior pasa a la lista de **semanas anteriores**.
+- La semana queda fija aunque el artículo se haya enviado hace tiempo: cuenta desde el día en que se marcó.
+
+Para quitarlo del recuadro, se desmarca la casilla. Las columnas **Publicar** y **Artículo de la semana** son independientes: un artículo puede ir solo en el recuadro, solo en Noticias o en los dos. Los profesores nunca necesitan cuenta de GitHub ni acceso al correo del director.
+
+**Forma alternativa: a mano en GitHub.** Archivo: `data/academia.json`. Sirve para cargar un artículo que no llegó por el formulario.
 
 1. Copie el bloque completo de `"destacado"` (desde `{` hasta su `}`) y péguelo al **inicio** de la lista `"anteriores": [ … ]`, seguido de una coma si ya había otros artículos.
 2. Reemplace los datos de `"destacado"` por los del artículo nuevo:
 
 | Campo | Qué va |
 |---|---|
-| `semana` | Por ejemplo, `"7 al 13 de diciembre de 2026"` |
+| `inicio` | Lunes de la semana, en formato año-mes-día: `"2027-01-04"`. Ordena los artículos junto con los del formulario |
+| `semana` | Por ejemplo, `"4 al 10 de enero de 2027"` |
+| `semana_en` | La misma semana en inglés, por ejemplo `"January 4–10, 2027"` (opcional) |
 | `titulo` | Título del artículo |
 | `autores` | Como deben aparecer publicados |
 | `revista` | Revista, volumen y página |
 | `anio` | Año, sin comillas: `2025` |
-| `url` | Enlace al artículo o al DOI |
+| `url` | Enlace al artículo o al DOI, empezando por `https://` |
 | `resumen` | 3 a 5 frases en lenguaje sencillo |
 | `temas` | Etiquetas entre comillas, separadas por comas: `["Calidad del aire", "Minería"]` |
 
@@ -68,7 +78,7 @@ La lista `"proximos_temas"` es opcional y se muestra como adelanto de los próxi
 
 ### 4.2 Noticias de los profesores
 
-Las noticias llegan por el Formulario de Google y se publican solo cuando el director escribe **Sí** en la columna **Publicar** de la hoja de respuestas (o marca la casilla). Aparecen en la página en la siguiente corrida, máximo en 6 horas. Para quitar una noticia, se borra el **Sí**. Para corregirla, se edita la celda en la hoja.
+Las noticias llegan por el Formulario de Google, que cualquier profesor autorizado llena desde su propio correo, y se publican solo cuando el director escribe **Sí** en la columna **Publicar** de la hoja de respuestas (o marca la casilla). Aparecen en la página en la siguiente corrida, máximo en 6 horas. Para quitar una noticia, se borra el **Sí**. Para corregirla, se edita la celda en la hoja.
 
 La guía completa para crear el formulario y conectarlo está en `pipeline/README.md`, sección **Noticias con Formulario de Google**.
 

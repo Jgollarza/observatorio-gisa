@@ -1257,17 +1257,29 @@
     const box = $("#academiaList");
     try {
       const A = await getJSON("data/academia.json");
-      const f = A.destacado;
-      const card = (a, big) => `<article class="paper${big ? " paper--featured" : ""}">
-          ${big ? `<span class="paper__week">${L("Artículo de la semana", "Article of the week")} · ${esc(a.semana)}</span>` : `<span class="paper__week">${esc(a.semana)}</span>`}
-          <h3>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${esc(a.titulo)}</a>` : esc(a.titulo)}</h3>
-          <p class="paper__meta">${esc(a.autores)} · <em>${esc(a.revista)}</em>, ${a.anio}</p>
+      // Artículos marcados en la hoja del formulario ("Artículo de la semana") + los cargados a mano
+      const F = await getJSON("data/semana.json").catch(() => ({ items: [] }));
+      const todos = [...(F.items || []), ...(A.destacado ? [A.destacado] : []), ...(A.anteriores || [])]
+        .map((a, i) => ({ a, i }))
+        .sort((x, y) => String(y.a.inicio || "").localeCompare(String(x.a.inicio || "")) || x.i - y.i)
+        .map((x) => x.a);
+      const f = todos[0], prev = todos.slice(1, 9);
+      const week = (a) => esc((GI.ui === "en" && a.semana_en) || a.semana || "");
+      const href = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "");
+      const card = (a, big) => {
+        const u = href(a.url);
+        const meta = [a.autores ? esc(a.autores) : "", a.revista ? `<em>${esc(a.revista)}</em>${a.anio && !String(a.revista).includes(String(a.anio)) ? `, ${esc(a.anio)}` : ""}` : (a.anio ? esc(a.anio) : "")].filter(Boolean).join(" · ");
+        return `<article class="paper${big ? " paper--featured" : ""}">
+          ${big ? `<span class="paper__week">${L("Artículo de la semana", "Article of the week")} · ${week(a)}</span>` : `<span class="paper__week">${week(a)}</span>`}
+          <h3>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(a.titulo)}</a>` : esc(a.titulo)}</h3>
+          ${meta ? `<p class="paper__meta">${meta}</p>` : ""}
           ${a.resumen ? `<p>${esc(a.resumen)}</p>` : ""}
-          ${a.temas ? `<ul class="tags">${a.temas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+          ${a.temas?.length ? `<ul class="tags">${a.temas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </article>`;
+      };
       box.innerHTML = (f ? card(f, true) : "") +
         `<div class="paper-side">
-          ${(A.anteriores || []).map((a) => card(a, false)).join("") || `<p class="muted">${L("Aquí aparecerán los artículos de las semanas anteriores.", "Articles from previous weeks will appear here.")}</p>`}
+          ${prev.map((a) => card(a, false)).join("") || `<p class="muted">${L("Aquí aparecerán los artículos de las semanas anteriores.", "Articles from previous weeks will appear here.")}</p>`}
           ${A.proximos_temas?.length ? `<div class="paper paper--next"><h4>${L("Próximos temas", "Upcoming topics")}</h4><ul>${A.proximos_temas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
         </div>`;
     } catch (e) {
