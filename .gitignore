@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+pipeline/logs/
+pipeline/cache/dev_raw.npz
+data/model/previous/
+data/_descargas_tmp/
+_site/
+_datos/
+.vscode/

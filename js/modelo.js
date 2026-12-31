@@ -6,7 +6,7 @@
    ========================================================= */
 (function () {
   const BASE = "data/model/latest/";
-  const ASSET = "diseno/opcion-c/img/";
+  const ASSET = "img/";
   const M = { meta: null, cells: null, lookup: null, fields: new Map(), summaries: {}, mun: null, alerts: [],
     varKey: "temp", step: 0, nowStep: 0, timer: null, panelMun: "riohacha", map: null };
   window.__gisaModel = M; // para depuración desde la consola

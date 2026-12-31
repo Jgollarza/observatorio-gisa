@@ -1,0 +1,141 @@
+# Actualiza el modelo de 1 km y publica el sitio en GitHub Pages.
+#
+# - 4 veces al día (5:30, 11:30, 17:30 y 23:30, hora de Colombia) corre el modelo completo.
+# - Cada lunes en la corrida de la mañana también actualiza las publicaciones del director (OpenAlex).
+# - Cada vez que se guarda un cambio en la rama main (por ejemplo, al editar data/sitio.json o
+#   data/academia.json desde GitHub) vuelve a publicar el sitio con los últimos datos, sin correr el modelo.
+#
+# Los datos generados se guardan en la rama "datos" con un único commit que se reemplaza en cada corrida,
+# para que el historial del repositorio no crezca.
+
+name: Actualizar y publicar
+
+on:
+  schedule:
+    - cron: "30 4,10,16,22 * * *"   # UTC = 23:30, 5:30, 11:30 y 17:30 en Colombia
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      modelo:
+        description: "Correr el modelo (si no, solo se vuelve a publicar el sitio)"
+        type: boolean
+        default: true
+      publicaciones:
+        description: "Actualizar también las publicaciones del director"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      PYTHONIOENCODING: utf-8
+      TZ: America/Bogota
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Recuperar los últimos datos (rama "datos")
+        run: |
+          if git ls-remote --exit-code --heads origin datos >/dev/null 2>&1; then
+            git fetch --depth 1 origin datos
+            git worktree add _datos FETCH_HEAD
+            # Restaura lo generado en la corrida anterior sobre los datos iniciales del repositorio
+            [ -d _datos/data/model/latest ] && rm -rf data/model/latest && cp -r _datos/data/model/latest data/model/latest
+            [ -d _datos/data/descargas ] && rm -rf data/descargas && cp -r _datos/data/descargas data/descargas
+            for f in noticias.json publicaciones.json; do [ -f "_datos/data/$f" ] && cp "_datos/data/$f" "data/$f"; done
+            cp _datos/pipeline/cache/fwi_state_*.npz pipeline/cache/ 2>/dev/null || true
+            git worktree remove --force _datos
+            echo "Datos anteriores recuperados."
+          else
+            echo "Primera corrida: se usan los datos iniciales del repositorio."
+          fi
+
+      - name: Decidir qué se ejecuta
+        id: plan
+        run: |
+          MODELO=false; PUBS=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            MODELO=true
+            # Lunes, corrida de las 5:30 a. m.
+            if [ "$(date +%u)" = "1" ] && [ "$(date +%H)" -lt 8 ]; then PUBS=true; fi
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODELO=${{ inputs.modelo }}; PUBS=${{ inputs.publicaciones }}
+          fi
+          echo "modelo=$MODELO" >> "$GITHUB_OUTPUT"
+          echo "publicaciones=$PUBS" >> "$GITHUB_OUTPUT"
+          echo "Modelo: $MODELO · Publicaciones: $PUBS"
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Instalar dependencias
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Correr el modelo de 1 km
+        if: steps.plan.outputs.modelo == 'true'
+        run: python pipeline/run.py
+
+      - name: Actualizar noticias (Formulario de Google)
+        if: steps.plan.outputs.modelo != 'true'
+        continue-on-error: true
+        run: python pipeline/noticias.py
+
+      - name: Actualizar publicaciones del director (OpenAlex)
+        if: steps.plan.outputs.publicaciones == 'true'
+        continue-on-error: true
+        run: python pipeline/publicaciones.py
+
+      - name: Guardar los datos en la rama "datos"
+        run: |
+          rm -rf /tmp/datos && mkdir -p /tmp/datos/data /tmp/datos/pipeline/cache
+          cp -r data/model /tmp/datos/data/model
+          cp -r data/descargas /tmp/datos/data/descargas
+          cp data/noticias.json data/publicaciones.json /tmp/datos/data/
+          cp pipeline/cache/fwi_state_*.npz /tmp/datos/pipeline/cache/ 2>/dev/null || true
+          rm -rf /tmp/datos/data/model/previous
+          cd /tmp/datos
+          echo "Datos generados automáticamente por el flujo «Actualizar y publicar». No editar a mano." > LEEME.txt
+          git init -q -b datos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Datos de la corrida $(date '+%Y-%m-%d %H:%M')"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" datos
+          echo "Rama datos actualizada."
+
+      - name: Armar el sitio
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r css js img assets i18n data _site/
+          [ -d diseno ] && cp -r diseno _site/   # solo en la vista temporal: redirige las direcciones viejas
+          rm -rf _site/data/model/previous
+          touch _site/.nojekyll
+
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar en GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
