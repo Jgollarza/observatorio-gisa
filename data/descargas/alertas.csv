@@ -1,0 +1,135 @@
+﻿fecha,nivel,variable,alerta,municipio,valor,unidad,horas
+2027-01-02,2,heat_index,Precaución extrema por calor,Albania,37.6,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,La Jagua del Pilar,37.5,°C,10:00 a. m. a 6:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Barrancas,37.4,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Uribia,37.4,°C,9:00 a. m. a 6:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Maicao,36.8,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Manaure,36.8,°C,9:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Fonseca,36.6,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Riohacha,36.5,°C,10:00 a. m. a 4:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,El Molino,36.5,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,San Juan del Cesar,36.5,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Hatonuevo,36.3,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Villanueva,36.3,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Urumita,36.2,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Distracción,36.1,°C,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,heat_index,Precaución extrema por calor,Dibulla,36.0,°C,10:00 a. m. a 3:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Albania,43.0,,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Barrancas,42.8,,10:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Uribia,42.8,,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,La Jagua del Pilar,42.7,,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Maicao,42.5,,10:00 a. m. a 5:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Manaure,42.4,,10:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Riohacha,42.2,,10:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Dibulla,42.1,,10:00 a. m. a 3:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Fonseca,42.0,,11:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Hatonuevo,41.9,,11:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,El Molino,41.8,,11:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,San Juan del Cesar,41.7,,11:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Distracción,41.6,,11:00 a. m. a 3:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Urumita,41.5,,11:00 a. m. a 4:00 p. m.
+2027-01-02,2,humidex,Humidex: gran incomodidad,Villanueva,41.5,,11:00 a. m. a 4:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Riohacha,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Albania,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Barrancas,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Dibulla,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Distracción,7.0,,11:00 a. m. a 2:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,El Molino,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Fonseca,7.0,,11:00 a. m. a 2:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Hatonuevo,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,La Jagua del Pilar,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Maicao,7.0,,11:00 a. m. a 2:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Manaure,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,San Juan del Cesar,7.0,,11:00 a. m. a 2:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Uribia,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Urumita,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-02,1,uv,Radiación UV alta,Villanueva,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,La Jagua del Pilar,37.7,°C,10:00 a. m. a 7:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Albania,36.7,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Barrancas,36.7,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Uribia,36.6,°C,10:00 a. m. a 6:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,San Juan del Cesar,36.5,°C,10:00 a. m. a 6:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Fonseca,36.4,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Urumita,36.2,°C,10:00 a. m. a 6:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,El Molino,36.1,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Maicao,36.1,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Manaure,36.0,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Villanueva,36.0,°C,10:00 a. m. a 6:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Distracción,35.9,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Riohacha,35.5,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Dibulla,35.4,°C,10:00 a. m. a 4:00 p. m.
+2027-01-03,2,heat_index,Precaución extrema por calor,Hatonuevo,35.4,°C,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,La Jagua del Pilar,42.9,,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Albania,42.4,,10:00 a. m. a 5:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Barrancas,42.2,,10:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Uribia,42.1,,11:00 a. m. a 5:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Fonseca,41.9,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Maicao,41.9,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Manaure,41.9,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,San Juan del Cesar,41.8,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Dibulla,41.7,,10:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Distracción,41.5,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,El Molino,41.5,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Urumita,41.5,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Riohacha,41.4,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Villanueva,41.4,,11:00 a. m. a 4:00 p. m.
+2027-01-03,2,humidex,Humidex: gran incomodidad,Hatonuevo,41.3,,11:00 a. m. a 4:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Dibulla,7.0,,11:00 a. m. a 12:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,La Jagua del Pilar,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,San Juan del Cesar,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Urumita,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Riohacha,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Albania,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Barrancas,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Distracción,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,El Molino,6.0,,11:00 a. m. a 1:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Fonseca,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Hatonuevo,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Maicao,6.0,,12:00 p. m. a 1:00 p. m.
+2027-01-03,1,uv,Radiación UV alta,Manaure,6.0,,11:00 a. m. a 11:00 a. m.
+2027-01-03,1,uv,Radiación UV alta,Villanueva,6.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,La Jagua del Pilar,38.1,°C,9:00 a. m. a 7:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Barrancas,37.6,°C,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Uribia,37.2,°C,9:00 a. m. a 7:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,San Juan del Cesar,37.1,°C,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Albania,37.0,°C,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Fonseca,37.0,°C,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,El Molino,36.8,°C,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Urumita,36.8,°C,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Manaure,36.7,°C,9:00 a. m. a 5:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Villanueva,36.7,°C,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Distracción,36.6,°C,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Maicao,36.6,°C,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Hatonuevo,36.4,°C,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Riohacha,36.2,°C,9:00 a. m. a 5:00 p. m.
+2027-01-04,2,heat_index,Precaución extrema por calor,Dibulla,36.0,°C,10:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,La Jagua del Pilar,43.2,,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Barrancas,43.0,,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Albania,42.6,,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Uribia,42.6,,10:00 a. m. a 6:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Fonseca,42.5,,11:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Manaure,42.4,,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,San Juan del Cesar,42.4,,11:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Maicao,42.2,,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Riohacha,42.1,,10:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Dibulla,42.1,,10:00 a. m. a 5:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Distracción,42.1,,11:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,El Molino,42.1,,11:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Urumita,42.1,,11:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Hatonuevo,42.0,,11:00 a. m. a 4:00 p. m.
+2027-01-04,2,humidex,Humidex: gran incomodidad,Villanueva,42.0,,11:00 a. m. a 4:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Dibulla,7.0,,11:00 a. m. a 12:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,El Molino,7.0,,11:00 a. m. a 2:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,La Jagua del Pilar,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,San Juan del Cesar,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Urumita,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Villanueva,7.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Riohacha,6.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Albania,6.0,,12:00 p. m. a 12:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Barrancas,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Distracción,6.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Fonseca,6.0,,11:00 a. m. a 1:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Hatonuevo,6.0,,11:00 a. m. a 12:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Maicao,6.0,,12:00 p. m. a 2:00 p. m.
+2027-01-04,1,uv,Radiación UV alta,Manaure,6.0,,11:00 a. m. a 11:00 a. m.
+2027-01-04,1,uv,Radiación UV alta,Uribia,6.0,,11:00 a. m. a 11:00 a. m.
